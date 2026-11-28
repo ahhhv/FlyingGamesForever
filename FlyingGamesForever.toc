@@ -1,0 +1,25 @@
+## Interface: 16001
+## Title: Flying Games Forever
+## Title-esES: Flying Games Forever: juegos retro en vuelo
+## Title-esMX: Flying Games Forever: juegos retro en vuelo
+## Notes: Retro mini-games for flight paths. When you take off it offers you six games: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker and gem swap; the game closes when you land.
+## Notes-esES: Minijuegos retro para los vuelos. Al despegar te ofrece seis juegos: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos y gemas; el juego se cierra al aterrizar.
+## Notes-esMX: Minijuegos retro para los vuelos. Al despegar te ofrece seis juegos: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos y gemas; el juego se cierra al aterrizar.
+## Author: jamiforever
+## Version: @project-version@
+## SavedVariables: FlyingGamesForeverDB
+## IconTexture: Interface\Icons\Ability_Mount_Gryphon_01
+## Category: Minigames
+## X-License: GPL-3.0-or-later
+## X-Website: https://github.com/ahhhv/FlyingGamesForever
+
+Locale.lua
+Core.lua
+UI.lua
+Blocks.lua
+Flap.lua
+Paddle.lua
+Snake.lua
+Bricks.lua
+Gems.lua
+Options.lua

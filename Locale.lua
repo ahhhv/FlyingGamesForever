@@ -1,0 +1,81 @@
+-- Flying Games Forever
+-- Copyright (C) 2026 jamiforever
+-- Licensed under the GNU General Public License v3.0 or later (see LICENSE).
+local _, ns = ...
+
+local L = setmetatable({}, { __index = function(_, k) return k end })
+ns.L = L
+
+-- English texts that aren't their own key
+L["CAP_L"] = "L"   -- long paddle
+L["CAP_M"] = "M"   -- multi-ball
+L["CAP_S"] = "S"   -- slow ball
+L["CAP_V"] = "+1"  -- extra life
+
+local locale = GetLocale()
+if locale == "esES" or locale == "esMX" then
+	-- window and menu
+	L["You're flying! Fancy a game?"] = "¡Estás volando! ¿Echas una partida?"
+	L["Pick one. It closes on its own when you land."] = "Elige uno. Se cierra solo al aterrizar."
+	L["No thanks"] = "No, gracias"
+	L["Menu"] = "Menú"
+	L["Close"] = "Cerrar"
+	L["Esc: back to the menu"] = "Esc: volver al menú"
+
+	-- games
+	L["Blocks"] = "Bloques"
+	L["Fit the falling pieces and clear lines."] = "Encaja las piezas que caen y completa líneas."
+	L["Flap"] = "Aleteo"
+	L["Keep the gryphon flying between the towers."] = "Mantén al grifo volando entre las torres."
+	L["Paddle"] = "Raqueta"
+	L["Paddle tennis against the machine."] = "Tenis de raquetas contra la máquina."
+
+	L["Snake"] = "Serpiente"
+	L["Eat, grow and don't bite yourself."] = "Come, crece y no te muerdas."
+	L["Arrows or WASD: turn   P: pause"] = "Flechas o WASD: girar   P: pausa"
+	L["Bricks"] = "Ladrillos"
+	L["Break the wall. Catch the capsules."] = "Rompe el muro y atrapa las cápsulas."
+	L["Left/Right, A/D or mouse: move   Space: launch   P: pause"] = "Izq./Der., A/D o ratón: mover   Espacio: lanzar   P: pausa"
+	L["Lives"] = "Vidas"
+	L["Level %d"] = "Nivel %d"
+	L["CAP_L"] = "L"
+	L["CAP_M"] = "M"
+	L["CAP_S"] = "S"
+	L["CAP_V"] = "+1"
+	L["Gems"] = "Gemas"
+	L["Line up three or more of a kind."] = "Junta tres o más iguales."
+	L["Click two neighbouring gems to swap them   H: hint"] = "Clic en dos gemas vecinas para cambiarlas   H: pista"
+	L["Hint"] = "Pista"
+	L["No moves left"] = "No quedan movimientos"
+	L["Space or click to start"] = "Espacio o clic para empezar"
+	L["Space or click to play again"] = "Espacio o clic para jugar otra vez"
+
+	L["Score"] = "Puntos"
+	L["Lines"] = "Líneas"
+	L["Level"] = "Nivel"
+	L["Next"] = "Siguiente"
+	L["Paused"] = "Pausa"
+	L["Game over"] = "Fin de la partida"
+	L["Space to start"] = "Espacio para empezar"
+	L["Space to play again"] = "Espacio para jugar otra vez"
+	L["Space or click to flap"] = "Espacio o clic para aletear"
+	L["You win!"] = "¡Has ganado!"
+	L["The machine wins"] = "Gana la máquina"
+	L["First to %d points"] = "Gana quien llegue a %d"
+
+	L["Left/Right: move\nUp: rotate\nDown: drop faster\nSpace: drop\nP: pause"] = "Izq./Der.: mover\nArriba: girar\nAbajo: bajar rápido\nEspacio: soltar\nP: pausa"
+	L["P: pause"] = "P: pausa"
+	L["Space, Up or click: flap   P: pause"] = "Espacio, Arriba o clic: aletear   P: pausa"
+	L["Up/Down or W/S: move   P: pause"] = "Arriba/Abajo o W/S: mover   P: pausa"
+
+	-- options
+	L["Offer games when I take off"] = "Ofrecer juegos al despegar"
+	L["When a flight path starts, a window asks whether you want to play."] = "Al empezar un vuelo, una ventana te pregunta si quieres jugar."
+	L["Games"] = "Juegos"
+	L["Open"] = "Abrir"
+	L["Open the games window. Only works while you're on a flight path."] = "Abre la ventana de juegos. Solo funciona mientras estás en un vuelo."
+	L["Window position"] = "Posición de la ventana"
+	L["Reset"] = "Restablecer"
+	L["Put the window back in the middle of the screen."] = "Vuelve a colocar la ventana en el centro de la pantalla."
+	L["The games are only available while you're on a flight path."] = "Los juegos solo están disponibles mientras estás en un vuelo."
+end
