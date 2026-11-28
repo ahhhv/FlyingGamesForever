@@ -8,7 +8,7 @@
 #   ## 0.4.0-alpha1  -> Alpha
 # Pushing a "v*" tag by hand still works too.
 # The game version (WoW: Forever 1.60.x) comes from the .toc's "## Interface: 16xxx".
-# Needs the repository secret CF_API_KEY (a CurseForge API token).
+# Needs the repository secret FG_API_KEY (a CurseForge API token).
 name: Package and release
 
 on:
@@ -55,7 +55,7 @@ jobs:
     permissions:
       contents: write
     env:
-      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      CF_API_KEY: ${{ secrets.FG_API_KEY }}
       GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Check out the code

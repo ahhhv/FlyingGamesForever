@@ -36,7 +36,7 @@ Esc > Options > AddOns > Flying Games Forever:
 
 ## Releasing
 
-Pushing to `main` with a new `## x.y.z` heading in `CHANGELOG.md` tags and publishes the version to CurseForge (see `.github/workflows/release.yml`). It needs the `CF_API_KEY` repository secret and `## X-Curse-Project-ID` in the `.toc`.
+Pushing to `main` with a new `## x.y.z` heading in `CHANGELOG.md` tags and publishes the version to CurseForge (see `.github/workflows/release.yml`). It needs the `FG_API_KEY` repository secret and `## X-Curse-Project-ID` in the `.toc`.
 
 ## License
 
