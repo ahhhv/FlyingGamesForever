@@ -8,7 +8,7 @@
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
-## IconTexture: Interface\Icons\Ability_Mount_Gryphon_01
+## IconTexture: Interface\AddOns\FlyingGamesForever\Media\Icon
 ## Category: Minigames
 ## X-License: GPL-3.0-or-later
 ## X-Curse-Project-ID: 1836344

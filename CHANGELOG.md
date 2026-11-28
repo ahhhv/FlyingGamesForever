@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- New icon: a pixel-art gryphon with a gamepad, in the AddOns list.
+- First version published on CurseForge.
+
 ## 0.2.0
 
 - Three new games: **Snake** (eat and grow, don't hit the walls or yourself; faster with every bite), **Bricks** (six levels with tough and metal bricks, and capsules: long paddle, multi-ball, slow ball, extra life) and **Gems** (swap gems to line up three or more, chains score more, no timer, with a hint button).
