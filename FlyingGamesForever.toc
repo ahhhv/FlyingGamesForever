@@ -11,6 +11,7 @@
 ## IconTexture: Interface\Icons\Ability_Mount_Gryphon_01
 ## Category: Minigames
 ## X-License: GPL-3.0-or-later
+## X-Curse-Project-ID: 1836344
 ## X-Website: https://github.com/ahhhv/FlyingGamesForever
 
 Locale.lua
