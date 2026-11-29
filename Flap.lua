@@ -143,6 +143,10 @@ function G.Start()
 	Message()
 end
 
+function G.Pause()
+	if state == "play" then state = "pause" Message() end
+end
+
 function G.Stop()
 	state = "ready"
 end

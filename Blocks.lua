@@ -310,6 +310,10 @@ function G.Start()
 	frame.shade:Show()
 end
 
+function G.Pause()
+	if state == "play" then state = "pause" held = {} end
+end
+
 function G.Stop()
 	held = {}
 	state = "ready"

@@ -142,6 +142,11 @@ function G.Start()
 	Draw()
 end
 
+function G.Pause()
+	up, down = false, false
+	if state == "play" or state == "serve" then G.pausedFrom = state state = "pause" Message() end
+end
+
 function G.Stop()
 	up, down = false, false
 	state = "ready"

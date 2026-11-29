@@ -15,7 +15,7 @@ function ns.SetUpOptions()
 	local opts = FlyingGamesForeverDB.opts
 	category = Settings.RegisterVerticalLayoutCategory("Flying Games Forever")
 
-	local function Check(key, name, tooltip)
+	local function Check(key, name, tooltip, onChange)
 		local var, setting = "FLYINGGAMESFOREVER_" .. key, nil
 		if Settings.RegisterProxySetting then
 			local ok, s = pcall(Settings.RegisterProxySetting, category, var, "boolean", name, ns.DEFAULTS[key],
@@ -23,10 +23,13 @@ function ns.SetUpOptions()
 			if ok then setting = s end
 		end
 		setting = setting or Settings.RegisterAddOnSetting(category, var, key, opts, "boolean", name, ns.DEFAULTS[key])
+		if onChange and setting.SetValueChangedCallback then setting:SetValueChangedCallback(onChange) end
 		Settings.CreateCheckbox(category, setting, tooltip)
 	end
 
 	Check("offer", L["Offer games when I take off"], L["When a flight path starts, a window asks whether you want to play."])
+	Check("minimap", L["Minimap button"], L["A button on the minimap to play at any time."],
+		function() ns.UpdateMinimapButton() end)
 
 	local layout = SettingsPanel and SettingsPanel.GetLayout and SettingsPanel:GetLayout(category)
 	local function Button(name, text, tip, fn)
@@ -34,10 +37,14 @@ function ns.SetUpOptions()
 		pcall(function() layout:AddInitializer(CreateSettingsButtonInitializer(name, text, fn, tip, true)) end)
 	end
 
-	Button(L["Games"], L["Open"], L["Open the games window. Only works while you're on a flight path."],
-		function() ns.OpenIfFlying() end)
+	Button(L["Games"], L["Open"], L["Open the games window."],
+		function() ns.ShowMenu("button") end)
 	Button(L["Window position"], L["Reset"], L["Put the window back in the middle of the screen."],
 		function() ns.ResetPosition() end)
 
 	Settings.RegisterAddOnCategory(category)
+end
+
+function ns.OpenSettings()
+	if category and Settings and Settings.OpenToCategory then Settings.OpenToCategory(category:GetID()) end
 end

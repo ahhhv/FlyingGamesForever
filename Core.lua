@@ -3,13 +3,13 @@
 -- Licensed under the GNU General Public License v3.0 or later (see LICENSE).
 --------------------------------------------------------------------------------
 -- Saved settings and flight detection: offers the games when a flight path
--- starts and closes everything when it ends.
+-- starts and closes that window when it ends. Combat puts a game on hold.
 --------------------------------------------------------------------------------
 
 local ADDON, ns = ...
 local L = ns.L
 
-ns.DEFAULTS = { offer = true }
+ns.DEFAULTS = { offer = true, minimap = true }
 ns.games = {}      -- id -> game module (Blocks.lua, Flap.lua, Paddle.lua)
 ns.gameOrder = {}  -- ids in menu order
 
@@ -37,17 +37,17 @@ function ns.Print(msg)
 	print("|cff33e6e6Flying Games Forever|r: " .. msg)
 end
 
--- Called from the settings button: only opens while on a flight path
-function ns.OpenIfFlying()
-	if ns.Flying() then ns.ShowMenu() else ns.Print(L["The games are only available while you're on a flight path."]) end
+-- Minimap button and settings: open (or close) the games at any time
+function ns.Toggle()
+	if ns.IsOpen() then ns.CloseWindow() else ns.ShowMenu("button") end
 end
 
 local offered = false -- one offer per flight
 local function TakeOff()
 	if offered or not ns.Flying() then return end
 	offered = true
-	if ns.Opt("offer") then
-		ns.ShowMenu()
+	if ns.Opt("offer") and not ns.IsOpen() then
+		ns.ShowMenu("flight")
 		if PlaySound and SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPEN then PlaySound(SOUNDKIT.IG_MAINMENU_OPEN) end
 	end
 end
@@ -55,7 +55,8 @@ end
 local function Landed()
 	if ns.Flying() then return end
 	offered = false
-	ns.CloseWindow()
+	-- only the window offered on take-off closes when you land
+	if ns.IsOpen() and ns.OpenedBy() == "flight" then ns.CloseWindow() end
 end
 ns.Landed = Landed
 
@@ -64,12 +65,16 @@ ev:RegisterEvent("ADDON_LOADED")
 ev:RegisterEvent("PLAYER_ENTERING_WORLD")
 ev:RegisterEvent("PLAYER_CONTROL_LOST")
 ev:RegisterEvent("PLAYER_CONTROL_GAINED")
+ev:RegisterEvent("PLAYER_REGEN_DISABLED")
 ev:SetScript("OnEvent", function(_, event, arg1)
 	if event == "ADDON_LOADED" then
 		if arg1 ~= ADDON then return end
 		FlyingGamesForeverDB = FlyingGamesForeverDB or {}
 		FlyingGamesForeverDB.opts = FlyingGamesForeverDB.opts or {}
 		if ns.SetUpOptions then ns.SetUpOptions() end
+		if ns.SetUpMinimapButton then ns.SetUpMinimapButton() end
+	elseif event == "PLAYER_REGEN_DISABLED" then
+		ns.SuspendForCombat()
 	elseif event == "PLAYER_CONTROL_LOST" then
 		-- UnitOnTaxi turns true a moment after control is lost
 		C_Timer.After(0.5, TakeOff)

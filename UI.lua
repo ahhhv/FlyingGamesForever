@@ -9,8 +9,12 @@
 --   name, desc, help                 texts (locale keys)
 --   Create(area)                     builds its frames inside the area once
 --   Start()  Stop()                  shown / hidden
+--   Pause()                          optional: put the game on hold (combat)
 --   Update(dt)                       every frame while shown
 --   KeyDown(key) -> handled          KeyUp(key)
+--
+-- Opened two ways: offered on take-off ("flight": closes on landing) or from
+-- the minimap button ("button": any time, stays open when you land).
 --------------------------------------------------------------------------------
 
 local _, ns = ...
@@ -18,6 +22,7 @@ local L = ns.L
 
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 local FONT = STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF"
+ns.CIRCLE = "Interface\\AddOns\\FlyingGamesForever\\Media\\Circle"
 
 -- shared retro palette
 ns.C = {
@@ -47,6 +52,16 @@ function ns.Rect(parent, color, layer, sub)
 	return t
 end
 
+-- a coloured disc (Media/Circle.tga tinted)
+function ns.Disc(parent, size, color, layer, sub)
+	local t = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
+	t:SetTexture(ns.CIRCLE)
+	t:SetSize(size, size)
+	local c = color or ns.C.white
+	t:SetVertexColor(c[1], c[2], c[3], c[4] or 1)
+	return t
+end
+
 local function Box(frame, bg, edge, size)
 	if not frame.SetBackdrop then return end
 	frame:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = size or 2 })
@@ -66,14 +81,26 @@ function ns.Button(parent, text, w, h, onClick, color)
 	b:SetScript("OnEnter", function(self)
 		if self.SetBackdropColor then self:SetBackdropColor(edge[1] * 0.25, edge[2] * 0.25, edge[3] * 0.25, 1) end
 		self.label:SetTextColor(1, 1, 1)
+		if self.onEnter then self.onEnter() end
 	end)
 	b:SetScript("OnLeave", function(self)
 		local c = ns.C.panel
 		if self.SetBackdropColor then self:SetBackdropColor(c[1], c[2], c[3], 0.97) end
 		self.label:SetTextColor(edge[1], edge[2], edge[3])
+		if self.onLeave then self.onLeave() end
 	end)
 	b:SetScript("OnClick", onClick)
 	return b
+end
+
+-- cursor position inside a frame (pixels from its left/top), or nil when outside
+function ns.Cursor(frame)
+	if not (frame.IsMouseOver and frame:IsMouseOver() and GetCursorPosition) then return nil end
+	local cx, cy = GetCursorPosition()
+	local s = frame:GetEffectiveScale()
+	local l, t = frame:GetLeft(), frame:GetTop()
+	if not (cx and cy and s and l and t) then return nil end
+	return cx / s - l, t - cy / s
 end
 
 --------------------------------------------------------------------------------
@@ -83,8 +110,10 @@ end
 local AREA_W, AREA_H = 380, 360
 ns.AREA_W, ns.AREA_H = AREA_W, AREA_H
 
-local win, menu, area, footer, helpText
-local current -- the game being played, or nil on the menu
+local win, menu, area, footer, helpText, questionText, subText, descText
+local current      -- the game being played, or nil on the menu
+local openedBy     -- "flight" or "button"
+local suspended    -- hidden by combat with a game on hold
 local landCheck = 0
 
 local function SavePos()
@@ -97,10 +126,8 @@ function ns.ResetPosition()
 	if win then win:ClearAllPoints() win:SetPoint("CENTER", UIParent, "CENTER", 0, 60) end
 end
 
-local function SetPropagate(on)
-	if win.SetPropagateKeyboardInput and not (InCombatLockdown and InCombatLockdown()) then
-		win:SetPropagateKeyboardInput(on)
-	end
+local function CanSetKeys()
+	return win.SetPropagateKeyboardInput and not (InCombatLockdown and InCombatLockdown())
 end
 
 local function StopGame()
@@ -111,6 +138,11 @@ local function StopGame()
 	end
 end
 
+local function ShowFooter(g)
+	helpText:SetText(L[g.help] .. "\n" .. L["Esc: back to the menu"])
+	footer:Show()
+end
+
 local function StartGame(id)
 	local g = ns.games[id]
 	if not g then return end
@@ -119,8 +151,7 @@ local function StartGame(id)
 	if not g.frame then g.frame = g.Create(area) end
 	g.frame:Show()
 	current = g
-	helpText:SetText(L[g.help] .. "\n" .. L["Esc: back to the menu"])
-	footer:Show()
+	ShowFooter(g)
 	g.Start()
 end
 
@@ -184,40 +215,37 @@ local function Build()
 	helpText:SetHeight(24)
 	helpText:SetSpacing(2)
 
-	-- menu
+	-- menu: a grid of games, the hovered one described underneath
 	menu = CreateFrame("Frame", nil, area)
 	menu:SetAllPoints()
-	local q = ns.Text(menu, 16, ns.C.amber)
-	q:SetPoint("TOP", 0, -30)
-	q:SetText(L["You're flying! Fancy a game?"])
-	local sub = ns.Text(menu, 11, ns.C.dim)
-	sub:SetPoint("TOP", q, "BOTTOM", 0, -8)
-	sub:SetText(L["Pick one. It closes on its own when you land."])
+	questionText = ns.Text(menu, 16, ns.C.amber)
+	questionText:SetPoint("TOP", 0, -14)
+	subText = ns.Text(menu, 11, ns.C.dim)
+	subText:SetPoint("TOP", questionText, "BOTTOM", 0, -8)
 
-	-- two columns of games
 	local colors = { ns.C.cyan, ns.C.amber, ns.C.pink }
-	local BW, BH, GAPX, GAPY, TOPY = 176, 54, 10, 10, -84
+	local BW, BH, GAPX, GAPY, TOPY = 178, 34, 10, 8, -62
 	local rows = math.ceil(#ns.gameOrder / 2)
 	for i, id in ipairs(ns.gameOrder) do
 		local g = ns.games[id]
 		local col = colors[(i - 1) % #colors + 1]
-		local b = ns.Button(menu, "", BW, BH, function() StartGame(id) end, col)
+		local b = ns.Button(menu, L[g.name], BW, BH, function() StartGame(id) end, col)
 		local cx = ((i - 1) % 2 == 0) and -(BW + GAPX) / 2 or (BW + GAPX) / 2
 		local ry = TOPY - math.floor((i - 1) / 2) * (BH + GAPY)
 		b:SetPoint("TOP", cx, ry)
-		b.label:SetFont(FONT, 15, "OUTLINE, MONOCHROME")
-		b.label:ClearAllPoints()
-		b.label:SetPoint("TOP", 0, -9)
-		b.label:SetText(L[g.name])
-		local d = ns.Text(b, 9, ns.C.dim)
-		d:SetPoint("TOPLEFT", 6, -28)
-		d:SetPoint("BOTTOMRIGHT", -6, 4)
-		d:SetText(L[g.desc])
+		b.label:SetFont(FONT, 14, "OUTLINE, MONOCHROME")
+		b.onEnter = function() descText:SetText(L[g.desc]) end
+		b.onLeave = function() descText:SetText("") end
 	end
-	local no = ns.Button(menu, L["No thanks"], 140, 24, function() ns.CloseWindow() end, ns.C.dim)
-	no:SetPoint("TOP", 0, TOPY - rows * (BH + GAPY) - 8)
+	local bottom = TOPY - rows * (BH + GAPY)
+	descText = ns.Text(menu, 10, ns.C.white)
+	descText:SetPoint("TOP", 0, bottom - 4)
+	local no = ns.Button(menu, L["Close"], 140, 22, function() ns.CloseWindow() end, ns.C.dim)
+	no:SetPoint("TOP", 0, bottom - 22)
+	menu.no = no
 
-	-- keys: only the ones a game uses are kept, the rest reach the game as usual
+	-- keys. On the ground every key stays here while a game is open (so you don't
+	-- walk off or open the chat); in flight only the keys the game uses.
 	win:SetScript("OnKeyDown", function(_, key)
 		local handled = false
 		if key == "ESCAPE" then
@@ -225,8 +253,9 @@ local function Build()
 			if current then ns.ShowMenu() else ns.CloseWindow() end
 		elseif current then
 			handled = current.KeyDown(key) and true or false
+			if not ns.Flying() then handled = true end
 		end
-		SetPropagate(not handled)
+		if CanSetKeys() then win:SetPropagateKeyboardInput(not handled) end
 	end)
 	win:SetScript("OnKeyUp", function(_, key)
 		if current and current.KeyUp then current.KeyUp(key) end
@@ -234,25 +263,74 @@ local function Build()
 
 	win:SetScript("OnUpdate", function(_, elapsed)
 		-- safety net in case the landing event is missed
-		landCheck = landCheck + elapsed
-		if landCheck > 1 then
-			landCheck = 0
-			if not ns.Flying() then ns.CloseWindow() return end
+		if openedBy == "flight" then
+			landCheck = landCheck + elapsed
+			if landCheck > 1 then
+				landCheck = 0
+				if not ns.Flying() then ns.CloseWindow() return end
+			end
 		end
 		if current then current.Update(math.min(elapsed, 0.05)) end
 	end)
-	win:SetScript("OnHide", function() StopGame() end)
+	win:SetScript("OnHide", function()
+		if not suspended then StopGame() end
+	end)
 end
 
-function ns.ShowMenu()
+local function MenuTexts()
+	if openedBy == "flight" then
+		questionText:SetText(L["You're flying! Fancy a game?"])
+		subText:SetText(L["Pick one. It closes on its own when you land."])
+		menu.no.label:SetText(L["No thanks"])
+	else
+		questionText:SetText(L["Fancy a game?"])
+		subText:SetText(L["Pick one."])
+		menu.no.label:SetText(L["Close"])
+	end
+end
+
+-- source: "flight" (offered on take-off), "button" (minimap / settings) or nil (back to the menu)
+function ns.ShowMenu(source)
+	if InCombatLockdown and InCombatLockdown() then
+		ns.Print(L["Not during combat."])
+		return
+	end
 	if not win then Build() end
+	if source then openedBy = source end
+	-- coming back after combat: the game on hold is still there
+	if suspended and current and source == "button" then
+		suspended = false
+		landCheck = 0
+		win:Show()
+		return
+	end
+	suspended = false
 	StopGame()
 	footer:Hide()
+	MenuTexts()
 	menu:Show()
 	landCheck = 0
 	win:Show()
 end
 
+function ns.IsOpen() return win and win:IsShown() end
+function ns.OpenedBy() return openedBy end
+
 function ns.CloseWindow()
+	suspended = false
 	if win then win:Hide() end
+	StopGame()
+end
+
+-- combat: put the game on hold and hide; the minimap button brings it back
+function ns.SuspendForCombat()
+	if not (win and win:IsShown()) then return end
+	if current then
+		if current.Pause then current.Pause() end
+		suspended = true
+		win:Hide()
+		ns.Print(L["Game paused for combat. Open it again from the minimap button."])
+	else
+		win:Hide()
+	end
 end

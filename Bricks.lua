@@ -290,18 +290,18 @@ function G.Start()
 	Message()
 end
 
+function G.Pause()
+	keyL, keyR = false, false
+	if state == "play" then state = "pause" Message() end
+end
+
 function G.Stop()
 	keyL, keyR = false, false
 	state = "ready"
 end
 
 local function MouseX()
-	if not (canvas.IsMouseOver and canvas:IsMouseOver() and GetCursorPosition) then return nil end
-	local cx = GetCursorPosition()
-	local s = canvas:GetEffectiveScale()
-	local l = canvas:GetLeft()
-	if not (cx and s and l) then return nil end
-	return cx / s - l
+	return (ns.Cursor(canvas))
 end
 
 function G.Update(dt)

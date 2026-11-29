@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Retro mini-games for flight paths. When you take off it offers you six games: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker and gem swap; the game closes when you land.
-## Notes-esES: Minijuegos retro para los vuelos. Al despegar te ofrece seis juegos: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos y gemas; el juego se cierra al aterrizar.
-## Notes-esMX: Minijuegos retro para los vuelos. Al despegar te ofrece seis juegos: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos y gemas; el juego se cierra al aterrizar.
+## Notes: Ten retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker, gem swap, bubble shooter, 2048, bombs and a ghost maze.
+## Notes-esES: Diez minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas y comecocos.
+## Notes-esMX: Diez minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas y comecocos.
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -23,4 +23,9 @@ Paddle.lua
 Snake.lua
 Bricks.lua
 Gems.lua
+Bubbles.lua
+Merge.lua
+Bombs.lua
+Maze.lua
+Minimap.lua
 Options.lua

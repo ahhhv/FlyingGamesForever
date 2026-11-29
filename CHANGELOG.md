@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Four new games: **Bubbles** (aim and shoot, pop three of a colour, the ceiling comes down every 8 shots), **2048**, **Bombs** (levels with enemies, the exit and power-ups hidden under blocks: more bombs, longer blasts, speed) and **Maze** (the classic ghost maze, with four ghosts that each chase you their own way).
+- Minimap button: play at any time, not just in flight. Drag it around the minimap; right-click opens the settings. It can be hidden in the settings.
+- On the ground, every key stays in the game window while you play, so you don't walk off or open the chat. In flight it still only takes the keys the game uses.
+- Entering combat puts the game on hold and hides the window; open it again from the minimap button.
+- A window opened from the minimap stays open when you land; the one offered on take-off still closes.
+- The menu is a grid of 10 games, with the description of the one under the mouse.
+
 ## 0.2.1
 
 - New icon: a pixel-art gryphon with a gamepad, in the AddOns list.
