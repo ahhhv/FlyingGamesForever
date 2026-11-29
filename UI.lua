@@ -219,12 +219,12 @@ local function Build()
 	menu = CreateFrame("Frame", nil, area)
 	menu:SetAllPoints()
 	questionText = ns.Text(menu, 16, ns.C.amber)
-	questionText:SetPoint("TOP", 0, -14)
+	questionText:SetPoint("TOP", 0, -10)
 	subText = ns.Text(menu, 11, ns.C.dim)
 	subText:SetPoint("TOP", questionText, "BOTTOM", 0, -8)
 
 	local colors = { ns.C.cyan, ns.C.amber, ns.C.pink }
-	local BW, BH, GAPX, GAPY, TOPY = 178, 34, 10, 8, -62
+	local BW, BH, GAPX, GAPY, TOPY = 178, 31, 10, 7, -58
 	local rows = math.ceil(#ns.gameOrder / 2)
 	for i, id in ipairs(ns.gameOrder) do
 		local g = ns.games[id]

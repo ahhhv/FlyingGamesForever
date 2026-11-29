@@ -6,7 +6,7 @@ Flight paths are long. Now they're fun.
 
 When you take a flight path in WoW: Forever, a small arcade window asks if you fancy a game. Pick one and play until you land: the window closes on its own when the flight ends. You can also play at any time from the minimap button.
 
-## Ten retro games
+## Twelve retro games
 
 - **Blocks**: fit the falling pieces and clear lines. Next-piece preview, ghost piece and levels.
 - **Flap**: keep the gryphon flying between the towers.
@@ -18,6 +18,8 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **2048**: slide and merge the tiles up to 2048.
 - **Bombs**: blast the blocks and the enemies, collect power-ups and find the exit.
 - **Maze**: eat every dot while four ghosts chase you; the big dots turn the tables.
+- **Murloc**: hop a murloc across the road and the river to fill the five pools before time runs out.
+- **Crates**: push every crate onto a goal, across 155 levels. Solved levels are remembered, and you can pick any level you've unlocked.
 
 ## Features
 
@@ -42,6 +44,8 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 | 2048 | Arrows or WASD; N for a new game |
 | Bombs | Arrows or WASD move, Space drops a bomb |
 | Maze | Arrows or WASD |
+| Murloc | Arrows or WASD to hop |
+| Crates | Arrows or WASD to move, Z undo, R restart, L level list |
 
 ## Download
 
@@ -50,6 +54,10 @@ From CurseForge (project 1836344) or the [GitHub releases](https://github.com/ah
 ## Releasing
 
 Pushing to `main` with a new `## x.y.z` heading in `CHANGELOG.md` tags and publishes the version to CurseForge and GitHub (see `.github/workflows/release.yml`). It uses the `FG_API_KEY` repository secret and `## X-Curse-Project-ID` in the `.toc`.
+
+## Credits
+
+The Crates levels are **Microban** by David W. Skinner (http://users.bentonrea.com/~sasquatch/sokoban/), included with credit to the author.
 
 ## License
 

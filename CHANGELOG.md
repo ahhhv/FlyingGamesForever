@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Two new games: **Murloc** (help a murloc across a road of kodos, carts and raptors and a river of logs and turtles, some of which dive, to fill the five pools against the clock) and **Crates** (push every crate onto a goal; 155 levels from Microban by David W. Skinner, with undo, restart and a level picker that remembers the levels you've solved).
+- The menu now fits twelve games.
+
 ## 0.3.0
 
 - Four new games: **Bubbles** (aim and shoot, pop three of a colour, the ceiling comes down every 8 shots), **2048**, **Bombs** (levels with enemies, the exit and power-ups hidden under blocks: more bombs, longer blasts, speed) and **Maze** (the classic ghost maze, with four ghosts that each chase you their own way).
