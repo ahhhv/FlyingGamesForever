@@ -93,6 +93,12 @@ function ns.Button(parent, text, w, h, onClick, color)
 	return b
 end
 
+-- a short sound from Media/Sounds, unless sounds are off in the settings
+function ns.Sound(name)
+	if not ns.Opt("sound") or not PlaySoundFile then return end
+	PlaySoundFile("Interface\\AddOns\\FlyingGamesForever\\Media\\Sounds\\" .. name .. ".ogg", "SFX")
+end
+
 -- cursor position inside a frame (pixels from its left/top), or nil when outside
 function ns.Cursor(frame)
 	if not (frame.IsMouseOver and frame:IsMouseOver() and GetCursorPosition) then return nil end
@@ -199,6 +205,9 @@ local function Build()
 	area:SetScript("OnMouseDown", function()
 		if current then current.KeyDown("CLICK") end
 	end)
+	area:SetScript("OnMouseUp", function()
+		if current and current.KeyUp then current.KeyUp("CLICK") end
+	end)
 
 	-- footer (only while playing)
 	footer = CreateFrame("Frame", nil, win)
@@ -224,7 +233,7 @@ local function Build()
 	subText:SetPoint("TOP", questionText, "BOTTOM", 0, -8)
 
 	local colors = { ns.C.cyan, ns.C.amber, ns.C.pink }
-	local BW, BH, GAPX, GAPY, TOPY = 178, 31, 10, 7, -58
+	local BW, BH, GAPX, GAPY, TOPY = 178, 28, 10, 6, -58
 	local rows = math.ceil(#ns.gameOrder / 2)
 	for i, id in ipairs(ns.gameOrder) do
 		local g = ns.games[id]

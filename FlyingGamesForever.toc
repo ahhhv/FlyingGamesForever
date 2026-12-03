@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Twelve retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker, gem swap, bubble shooter, 2048, bombs, a ghost maze, a murloc road-and-river crossing and crate pushing.
-## Notes-esES: Doce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, y cajas.
-## Notes-esMX: Doce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, y cajas.
+## Notes: Fourteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker, gem swap, bubble shooter, 2048, bombs, a ghost maze, a murloc road-and-river crossing, crate pushing, elemental runes and fishing.
+## Notes-esES: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales y pesca.
+## Notes-esMX: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales y pesca.
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -30,5 +30,7 @@ Maze.lua
 Murloc.lua
 CratesLevels.lua
 Crates.lua
+Runes.lua
+Fishing.lua
 Minimap.lua
 Options.lua

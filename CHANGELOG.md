@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Two new games: **Runes** (watch the four elemental runes, Earth, Fire, Water and Air, and repeat the sequence; one more rune each round, and faster) and **Fishing** (cast, wait for the bite, strike in time and reel the fish in by keeping it inside your bar; 16 species from common to legendary, and a fish book that remembers every species you've landed).
+- Retro sound effects for Runes and Fishing, with a "Sounds" option in the settings to turn them off.
+- The menu now fits fourteen games.
+
 ## 0.4.0
 
 - Two new games: **Murloc** (help a murloc across a road of kodos, carts and raptors and a river of logs and turtles, some of which dive, to fill the five pools against the clock) and **Crates** (push every crate onto a goal; 155 levels from Microban by David W. Skinner, with undo, restart and a level picker that remembers the levels you've solved).

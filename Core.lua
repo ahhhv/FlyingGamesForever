@@ -9,7 +9,7 @@
 local ADDON, ns = ...
 local L = ns.L
 
-ns.DEFAULTS = { offer = true, minimap = true }
+ns.DEFAULTS = { offer = true, minimap = true, sound = true }
 ns.games = {}      -- id -> game module (Blocks.lua, Flap.lua, Paddle.lua)
 ns.gameOrder = {}  -- ids in menu order
 

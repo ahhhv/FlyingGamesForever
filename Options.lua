@@ -30,6 +30,7 @@ function ns.SetUpOptions()
 	Check("offer", L["Offer games when I take off"], L["When a flight path starts, a window asks whether you want to play."])
 	Check("minimap", L["Minimap button"], L["A button on the minimap to play at any time."],
 		function() ns.UpdateMinimapButton() end)
+	Check("sound", L["Sounds"], L["Play the games' sounds (runes, fishing)."])
 
 	local layout = SettingsPanel and SettingsPanel.GetLayout and SettingsPanel:GetLayout(category)
 	local function Button(name, text, tip, fn)

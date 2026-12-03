@@ -6,7 +6,7 @@ Flight paths are long. Now they're fun.
 
 When you take a flight path in WoW: Forever, a small arcade window asks if you fancy a game. Pick one and play until you land: the window closes on its own when the flight ends. You can also play at any time from the minimap button.
 
-## Twelve retro games
+## Fourteen retro games
 
 - **Blocks**: fit the falling pieces and clear lines. Next-piece preview, ghost piece and levels.
 - **Flap**: keep the gryphon flying between the towers.
@@ -20,6 +20,8 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **Maze**: eat every dot while four ghosts chase you; the big dots turn the tables.
 - **Murloc**: hop a murloc across the road and the river to fill the five pools before time runs out.
 - **Crates**: push every crate onto a goal, across 155 levels. Solved levels are remembered, and you can pick any level you've unlocked.
+- **Runes**: watch the four elemental runes light up and repeat the sequence, one more each round.
+- **Fishing**: cast, strike when it bites and reel it in. 16 species from common to legendary, collected in your fish book.
 
 ## Features
 
@@ -28,6 +30,7 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - The window only takes the keys the game uses; everything else works as usual. Esc goes back to the menu.
 - Movable window that remembers its position.
 - No slash commands: everything is in Esc > Options > AddOns > Flying Games Forever.
+- Retro sound effects (can be turned off in the settings).
 - English and Spanish.
 
 ## Controls
@@ -46,6 +49,8 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 | Maze | Arrows or WASD |
 | Murloc | Arrows or WASD to hop |
 | Crates | Arrows or WASD to move, Z undo, R restart, L level list |
+| Runes | Arrows, WASD or click the runes |
+| Fishing | Space or click to cast and strike; hold to reel in. B opens the fish book |
 
 ## Download
 
