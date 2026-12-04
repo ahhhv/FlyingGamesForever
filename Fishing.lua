@@ -234,7 +234,7 @@ function G.Create(area)
 	if rod.SetRotation then pcall(rod.SetRotation, rod, -0.45) end
 
 	if scene.CreateLine then
-		line = scene:CreateLine(nil, "ARTWORK", 3)
+		line = scene:CreateLine(nil, "ARTWORK", nil, 3)
 		if line then
 			line:SetColorTexture(0.85, 0.85, 0.85, 0.7)
 			line:SetThickness(1)

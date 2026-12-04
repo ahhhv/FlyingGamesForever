@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- Fishing: fixed an error when opening the game ("Couldn't find inherited node") that stopped the scene from being built.
+
 ## 0.5.0
 
 - Two new games: **Runes** (watch the four elemental runes, Earth, Fire, Water and Air, and repeat the sequence; one more rune each round, and faster) and **Fishing** (cast, wait for the bite, strike in time and reel the fish in by keeping it inside your bar; 16 species from common to legendary, and a fish book that remembers every species you've landed).
