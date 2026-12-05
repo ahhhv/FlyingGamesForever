@@ -21,7 +21,7 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **Murloc**: hop a murloc across the road and the river to fill the five pools before time runs out.
 - **Crates**: push every crate onto a goal, across 155 levels. Solved levels are remembered, and you can pick any level you've unlocked.
 - **Runes**: watch the four elemental runes light up and repeat the sequence, one more each round.
-- **Fishing**: cast, strike when it bites and reel it in. 16 species from common to legendary, collected in your fish book.
+- **Invaders**: shoot down the waves before they land, behind shields that wear away.
 
 ## Features
 
@@ -50,7 +50,7 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 | Murloc | Arrows or WASD to hop |
 | Crates | Arrows or WASD to move, Z undo, R restart, L level list |
 | Runes | Arrows, WASD or click the runes |
-| Fishing | Space or click to cast and strike; hold to reel in. B opens the fish book |
+| Invaders | Left/Right or A/D to move, Space to shoot |
 
 ## Download
 

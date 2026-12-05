@@ -71,6 +71,7 @@ ev:SetScript("OnEvent", function(_, event, arg1)
 		if arg1 ~= ADDON then return end
 		FlyingGamesForeverDB = FlyingGamesForeverDB or {}
 		FlyingGamesForeverDB.opts = FlyingGamesForeverDB.opts or {}
+		FlyingGamesForeverDB.fish = nil -- the old fishing game's book (removed in 0.6.0)
 		if ns.SetUpOptions then ns.SetUpOptions() end
 		if ns.SetUpMinimapButton then ns.SetUpMinimapButton() end
 	elseif event == "PLAYER_REGEN_DISABLED" then

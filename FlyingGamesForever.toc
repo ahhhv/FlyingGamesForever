@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Fourteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker, gem swap, bubble shooter, 2048, bombs, a ghost maze, a murloc road-and-river crossing, crate pushing, elemental runes and fishing.
-## Notes-esES: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales y pesca.
-## Notes-esMX: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales y pesca.
+## Notes: Fourteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker, gem swap, bubble shooter, 2048, bombs, a ghost maze, a murloc road-and-river crossing, crate pushing, elemental runes and invaders.
+## Notes-esES: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales e invasores.
+## Notes-esMX: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales e invasores.
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -31,6 +31,6 @@ Murloc.lua
 CratesLevels.lua
 Crates.lua
 Runes.lua
-Fishing.lua
+Invaders.lua
 Minimap.lua
 Options.lua

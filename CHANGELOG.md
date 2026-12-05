@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- **Invaders** replaces Fishing: waves of invaders march down, shields wear away under fire, and a saucer crosses the top now and then for bonus points. Faster with every wave.
+- Fishing is gone, with its fish book.
+- New retro sounds for shooting and explosions.
+
 ## 0.5.1
 
 - Fishing: fixed an error when opening the game ("Couldn't find inherited node") that stopped the scene from being built.
