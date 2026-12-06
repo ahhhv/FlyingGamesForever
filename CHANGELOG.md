@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0-beta3
+
+- Three new games:
+  - **Gnomeregan**: a platformer in six levels. A gnome runs and jumps through Gnomeregan, stomps troggs, kicks robot shells, dodges oozes and drones, spikes and sludge, rides lifts, bumps blocks for coins, grows with the gear and shoots sparks with the ray gun. Bosses at the end of levels 3 and 6.
+  - **Balloons**: pop the bouncing balloons with a harpoon before they touch you. 15 levels across Azeroth with platforms and power-ups: double harpoon, sticky harpoon, gun, shield, clock and dynamite.
+  - **Words**: guess the five-letter World of Warcraft word in six tries. Spanish words with a Spanish client, English otherwise.
+- Rifleman: double jump (with a spin), a roll that dodges everything (C, L or Shift), a moment to jump after stepping off an edge, and a little more speed.
+- Removed: Paddle, Bombs, Maze, Runes and Invaders.
+- The window's help line has room for longer controls.
+
 ## 0.7.0-beta2
 
 - Flap is harder: every 5 towers the gap narrows and the game speeds up (up to a limit), and from 8 towers on some towers move up and down, more often the further you get.

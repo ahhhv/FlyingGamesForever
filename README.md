@@ -6,29 +6,27 @@ Flight paths are long. Now they're fun.
 
 When you take a flight path in WoW: Forever, a small arcade window asks if you fancy a game. Pick one and play until you land: the window closes on its own when the flight ends. You can also play at any time from the minimap button.
 
-## Fifteen retro games
+## Thirteen retro games
 
 - **Blocks**: fit the falling pieces and clear lines. Next-piece preview, ghost piece and levels.
-- **Flap**: keep the gryphon flying between the towers.
-- **Paddle**: paddle tennis against the machine, first to 7.
+- **Flap**: keep the gryphon flying between the towers, which narrow, speed up and start moving as you go.
 - **Snake**: eat, grow, and don't hit the walls or yourself. Faster with every bite.
 - **Bricks**: break the wall across six levels, with tough and metal bricks and capsules: long paddle, multi-ball, slow ball and extra life.
 - **Gems**: swap neighbouring gems to line up three or more. Chains score more, there's no timer, and a hint button helps when you're stuck.
 - **Bubbles**: aim, shoot and pop three of a colour before the ceiling comes down.
-- **2048**: slide and merge the tiles up to 2048.
-- **Bombs**: blast the blocks and the enemies, collect power-ups and find the exit.
-- **Maze**: eat every dot while four ghosts chase you; the big dots turn the tables.
+- **2048**: slide and merge the tiles all the way up to 2048.
 - **Murloc**: hop a murloc across the road and the river to fill the five pools before time runs out.
 - **Crates**: push every crate onto a goal, across 155 levels. Solved levels are remembered, and you can pick any level you've unlocked.
-- **Runes**: watch the four elemental runes light up and repeat the sequence, one more each round.
-- **Invaders**: shoot down the waves before they land, behind shields that wear away.
-- **Rifleman** (beta): a run and gun across three stages, each with a boss.
+- **Rifleman** (beta): a run and gun across three stages with a boss each. Double jump, roll, grenades and weapon crates.
+- **Words** (beta): guess the five-letter World of Warcraft word in six tries.
+- **Balloons** (beta): pop the bouncing balloons with your harpoon, across 15 levels with power-ups.
+- **Gnomeregan** (beta): a platformer in six levels, with power-ups, enemies to stomp and two bosses.
 
 ## Features
 
-- Offered when a flight starts; the rest of the time, the minimap button (left-click to play, right-click for settings, drag to move it).
-- On the ground the window keeps every key while you play, so you don't walk off. Combat puts the game on hold.
-- The window only takes the keys the game uses; everything else works as usual. Esc goes back to the menu.
+- Offered when a flight starts, and available any time from the minimap button (left-click to play, right-click for settings, drag to move it).
+- In flight, the window only takes the keys the game uses. On the ground it keeps every key while you play, so you don't walk off.
+- Entering combat pauses the game and hides the window; reopen it from the minimap button.
 - Movable window that remembers its position.
 - No slash commands: everything is in Esc > Options > AddOns > Flying Games Forever.
 - Retro sound effects (can be turned off in the settings).
@@ -40,19 +38,17 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 |---|---|
 | Blocks | Left/Right move, Up rotate, Down drop faster, Space drop, P pause |
 | Flap | Space, Up or click to flap |
-| Paddle | Up/Down or W/S |
 | Snake | Arrows or WASD |
 | Bricks | Left/Right, A/D or the mouse; Space launches |
 | Gems | Click two neighbouring gems; H for a hint |
-| Bubbles | Left/Right or the mouse aim; Space, Up or click shoot |
+| Bubbles | Left/Right or the mouse to aim; Space, Up or click to shoot |
 | 2048 | Arrows or WASD; N for a new game |
-| Bombs | Arrows or WASD move, Space drops a bomb |
-| Maze | Arrows or WASD |
 | Murloc | Arrows or WASD to hop |
 | Crates | Arrows or WASD to move, Z undo, R restart, L level list |
-| Runes | Arrows, WASD or click the runes |
-| Invaders | Left/Right or A/D to move, Space to shoot |
-| Rifleman | Arrows to move and aim (Up/Down in the air), Space to jump (Down + Space drops from a platform), Z/J to shoot, X/K for a grenade |
+| Rifleman | Arrows to move and aim, Space to jump (twice for a double jump), Z/J to shoot, X/K for a grenade, C/L/Shift to roll |
+| Words | Type the letters, Enter to try, Backspace to delete |
+| Balloons | Left/Right to move, Space/Up to shoot |
+| Gnomeregan | Left/Right to move, Space/Up to jump (hold for higher), Z/J to run and to shoot with the ray gun |
 
 ## Download
 
@@ -60,7 +56,9 @@ From CurseForge (project 1836344) or the [GitHub releases](https://github.com/ah
 
 ## Releasing
 
-Pushing to `main` with a new `## x.y.z` heading in `CHANGELOG.md` tags and publishes the version to CurseForge and GitHub (see `.github/workflows/release.yml`). It uses the `FG_API_KEY` repository secret and `## X-Curse-Project-ID` in the `.toc`.
+Pushing to `main` with a new `## x.y.z` heading in `CHANGELOG.md` tags and publishes the version to CurseForge and GitHub (see `.github/workflows/release.yml`); a `-betaN` suffix publishes it as a beta. It uses the `FG_API_KEY` repository secret and `## X-Curse-Project-ID` in the `.toc`.
+
+The pixel art and the Gnomeregan levels are generated by the Python scripts in `tools/` (not included in the addon package).
 
 ## Credits
 

@@ -16,11 +16,13 @@ local CX, CY = (ns.AREA_W - W) / 2, -26
 local GROUND = 256
 local PATH = "Interface\\AddOns\\FlyingGamesForever\\Media\\Rifleman\\"
 local GRAV, PGRAV = 900, 1500        -- projectiles, player
-local RUN, JUMP = 120, -560
+local RUN, JUMP, AIR_JUMP = 135, -560, -500
+local ROLL_TIME, ROLL_SPEED, ROLL_COOLDOWN = 0.36, 280, 0.45
+local COYOTE = 0.09                  -- you can still jump this long after stepping off an edge
 local INVULN = 2.5
 
 local G = { name = "Rifleman", desc = "Run and gun through three stages and their bosses.",
-	help = "Arrows: move/aim   Space: jump   Z/J: shoot   X/K: grenade   P: pause" }
+	help = "Arrows: move/aim   Space: jump (twice: double jump)   Z/J: shoot   X/K: grenade   C/L/Shift: roll" }
 
 -- weapons: delay between shots, bullet speed, damage, bullets per shot, spread, range (s)
 local WEAPONS = {
@@ -162,7 +164,8 @@ end
 local function NewPlayer(x, fromTop)
 	pl = { x = x, y = fromTop and 40 or GROUND, vx = 0, vy = 0, ground = not fromTop, face = 1, aim = "fwd",
 		crouch = false, fireT = 0, weapon = "rifle", ammo = 0, grenades = pl and pl.grenades or 10,
-		inv = INVULN, dead = false, flashT = 0, drop = 0, anim = 0 }
+		inv = INVULN, dead = false, flashT = 0, drop = 0, anim = 0,
+		airJumps = 0, spin = 0, roll = 0, rollCd = 0, coyote = 0 }
 end
 
 local function StartStage(n)
@@ -209,7 +212,7 @@ end
 --------------------------------------------------------------------------------
 
 local function PlayerBox()
-	local h = pl.crouch and 26 or 40
+	local h = (pl.crouch or pl.roll > 0 or pl.spin > 0) and 26 or 40
 	return pl.x - 8, pl.y - h, pl.x + 8, pl.y
 end
 
@@ -218,16 +221,16 @@ local function Overlap(ax0, ay0, ax1, ay1, bx0, by0, bx1, by1)
 end
 
 local function HitsPlayer(x0, y0, x1, y1)
-	if pl.dead or pl.inv > 0 then return false end
+	if pl.dead or pl.inv > 0 or pl.roll > 0 then return false end
 	local a, b, c, d = PlayerBox()
 	return Overlap(a, b, c, d, x0, y0, x1, y1)
 end
 
 local function KillPlayer()
-	if pl.dead or pl.inv > 0 then return end
+	if pl.dead or pl.inv > 0 or pl.roll > 0 then return end
 	pl.dead, deadT = true, 1.4
 	lives = lives - 1
-	ns.Sound("InvBoom")
+	ns.Sound("Boom")
 end
 
 local HurtEnemy -- defined below
@@ -266,7 +269,7 @@ local function Shoot()
 		pl.ammo = pl.ammo - 1
 		if pl.ammo <= 0 then pl.weapon = "rifle" end
 	end
-	ns.Sound("InvShoot")
+	ns.Sound("Shoot")
 end
 
 local function Grenade()
@@ -294,10 +297,19 @@ local function UpdatePlayer(dt)
 	if pl.flashT > 0 then pl.flashT = pl.flashT - dt end
 	if pl.drop > 0 then pl.drop = pl.drop - dt end
 
+	if pl.rollCd > 0 then pl.rollCd = pl.rollCd - dt end
+	if pl.spin > 0 then pl.spin = pl.spin - dt end
 	local dir = (held.RIGHT and 1 or 0) - (held.LEFT and 1 or 0)
-	pl.crouch = held.DOWN and pl.ground or false
-	if dir ~= 0 then pl.face = dir end
-	pl.vx = pl.crouch and dir * RUN * 0.4 or dir * RUN
+	pl.crouch = (held.DOWN and pl.ground and pl.roll <= 0) or false
+	if pl.roll > 0 then
+		-- rolling: fast and untouchable, no turning or shooting
+		pl.roll = pl.roll - dt
+		pl.vx = pl.face * ROLL_SPEED
+		pl.anim = pl.anim + dt * 22
+	else
+		if dir ~= 0 then pl.face = dir end
+		pl.vx = pl.crouch and dir * RUN * 0.4 or dir * RUN
+	end
 	if held.UP then pl.aim = "up" elseif held.DOWN and not pl.ground then pl.aim = "down" else pl.aim = "fwd" end
 
 	-- move
@@ -305,6 +317,7 @@ local function UpdatePlayer(dt)
 	pl.vy = pl.vy + PGRAV * dt
 	pl.x = pl.x + pl.vx * dt
 	pl.y = pl.y + pl.vy * dt
+	local wasGround = pl.ground
 	pl.ground = false
 	if pl.y >= GROUND then pl.y, pl.vy, pl.ground = GROUND, 0, true
 	elseif pl.vy > 0 and pl.drop <= 0 then
@@ -312,11 +325,14 @@ local function UpdatePlayer(dt)
 		if py then pl.y, pl.vy, pl.ground = py, 0, true end
 	end
 	pl.x = math.max(cam + 10, math.min(cam + W - 10, pl.x))
-	if pl.vx ~= 0 and pl.ground then pl.anim = pl.anim + dt * 10 end
+	if pl.ground then pl.airJumps, pl.coyote = 0, COYOTE
+	elseif wasGround and pl.vy >= 0 then pl.coyote = COYOTE
+	else pl.coyote = math.max(0, pl.coyote - dt) end
+	if pl.vx ~= 0 and pl.ground and pl.roll <= 0 then pl.anim = pl.anim + dt * 11 end
 
 	-- shooting (hold to keep firing)
 	pl.fireT = pl.fireT - dt
-	if (held.FIRE or pressFire) and pl.fireT <= 0 then
+	if (held.FIRE or pressFire) and pl.fireT <= 0 and pl.roll <= 0 then
 		Shoot()
 		pl.fireT = WEAPONS[pl.weapon].delay
 	end
@@ -560,7 +576,7 @@ end
 
 local function Explode(x, y, radius, mine)
 	Boom(x, y, radius > 35)
-	ns.Sound("InvBoom")
+	ns.Sound("Boom")
 	if mine then
 		for _, e in ipairs(enemies) do
 			if not e.dead and math.abs(e.x - x) < radius and math.abs((e.y - 20) - y) < radius + 10 then HurtEnemy(e, 5) end
@@ -702,6 +718,8 @@ end
 
 local function PlayerFrame()
 	if pl.dead then return "dwarf_dead" .. ((deadT < 0.8) and "1" or "0") end
+	if pl.roll > 0 then return "dwarf_roll" .. (math.floor(pl.anim) % 4) end
+	if pl.spin > 0 then return "dwarf_roll" .. (math.floor(pl.spin * 26) % 4) end
 	if not pl.ground then
 		if pl.aim == "up" then return "dwarf_up0" end
 		if pl.aim == "down" then return "dwarf_down0" end
@@ -944,7 +962,8 @@ function G.Update(dt)
 end
 
 local KEYS = { LEFT = "LEFT", RIGHT = "RIGHT", UP = "UP", DOWN = "DOWN", A = "LEFT", D = "RIGHT", W = "UP", S = "DOWN",
-	Z = "FIRE", J = "FIRE", CLICK = "FIRE", X = "GRENADE", K = "GRENADE", SPACE = "JUMP" }
+	Z = "FIRE", J = "FIRE", CLICK = "FIRE", X = "GRENADE", K = "GRENADE", SPACE = "JUMP",
+	C = "ROLL", L = "ROLL", LSHIFT = "ROLL", RSHIFT = "ROLL" }
 
 function G.KeyDown(key)
 	local k = KEYS[key]
@@ -972,13 +991,18 @@ function G.KeyDown(key)
 	end
 	if not k then return false end
 	held[k] = true
-	if k == "JUMP" and pl.ground and not pl.dead then
-		if held.DOWN then
+	if k == "JUMP" and not pl.dead then
+		if (pl.ground or pl.coyote > 0) and held.DOWN and pl.y < GROUND then
 			-- drop through a platform
-			if pl.y < GROUND then pl.drop, pl.ground, pl.vy = 0.25, false, 40 end
-		else
-			pl.vy, pl.ground = JUMP, false
+			pl.drop, pl.ground, pl.vy = 0.25, false, 40
+		elseif pl.ground or pl.coyote > 0 then
+			pl.vy, pl.ground, pl.coyote = JUMP, false, 0
+		elseif pl.airJumps < 1 then
+			-- double jump, with a spin
+			pl.vy, pl.airJumps, pl.spin = AIR_JUMP, 1, 0.35
 		end
+	elseif k == "ROLL" and not pl.dead and pl.roll <= 0 and pl.rollCd <= 0 then
+		pl.roll, pl.rollCd = ROLL_TIME, ROLL_TIME + ROLL_COOLDOWN
 	elseif k == "FIRE" then
 		pressFire = true
 	elseif k == "GRENADE" then

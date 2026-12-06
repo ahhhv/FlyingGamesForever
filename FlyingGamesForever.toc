@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Fifteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker, gem swap, bubble shooter, 2048, bombs, a ghost maze, a murloc road-and-river crossing, crate pushing, elemental runes, invaders and a run and gun with bosses.
-## Notes-esES: Quince minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales, invasores y un run and gun con jefes.
-## Notes-esMX: Quince minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales, invasores y un run and gun con jefes.
+## Notes: Thirteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, snake, brick breaker, gem swap, bubble shooter, 2048, a murloc crossing, crate pushing, a run and gun, a word game, balloon popping and a Gnomeregan platformer.
+## Notes-esES: Trece minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, un run and gun, palabras, globos y un plataformas en Gnomeregan.
+## Notes-esMX: Trece minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, un run and gun, palabras, globos y un plataformas en Gnomeregan.
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -19,20 +19,21 @@ Core.lua
 UI.lua
 Blocks.lua
 Flap.lua
-Paddle.lua
 Snake.lua
 Bricks.lua
 Gems.lua
 Bubbles.lua
 Merge.lua
-Bombs.lua
-Maze.lua
 Murloc.lua
 CratesLevels.lua
 Crates.lua
-Runes.lua
-Invaders.lua
 RiflemanFrames.lua
 Rifleman.lua
+WordsList.lua
+Words.lua
+Pang.lua
+GnomeFrames.lua
+GnomeLevels.lua
+Gnome.lua
 Minimap.lua
 Options.lua
