@@ -13,6 +13,10 @@ local GROUND = 24          -- ground strip height
 local BIRD, BIRD_X = 18, 70
 local GRAVITY, FLAP_V, MAX_FALL = 1000, -320, 520
 local PIPE_W, GAP, SPEED, SPACING = 46, 112, 135, 175
+-- difficulty: every LEVEL_EVERY towers the gap narrows and the speed rises, up to a limit;
+-- from MOVING_FROM towers on, some towers move up and down
+local LEVEL_EVERY, MIN_GAP, GAP_STEP, MAX_SPEED, SPEED_STEP = 5, 84, 5, 205, 9
+local MOVING_FROM = 8
 local NPIPES = 3
 
 local G = { name = "Flap", desc = "Keep the gryphon flying between the towers.",
@@ -23,20 +27,36 @@ local state, y, vy, score, t, overTime
 
 local function SkyH() return H - GROUND end
 
+local function Level() return math.floor((score or 0) / LEVEL_EVERY) end
+local function Gap() return math.max(MIN_GAP, GAP - Level() * GAP_STEP) end
+local function Speed() return math.min(MAX_SPEED, SPEED + Level() * SPEED_STEP) end
+
 local function PlacePipe(p, x)
 	p.x = x
-	p.gapY = math.random(40, SkyH() - GAP - 40)
+	p.gap = Gap()
 	p.scored = false
+	-- a moving tower swings around its centre, kept inside the sky
+	local chance = (score or 0) >= MOVING_FROM and math.min(0.65, 0.3 + ((score or 0) - MOVING_FROM) * 0.02) or 0
+	if math.random() < chance then
+		p.amp = math.random(16, 34)
+		p.freq = 1.1 + math.random() * 1.0
+		p.phase = math.random() * 6.28
+	else
+		p.amp = 0
+	end
+	local margin = 40 + p.amp
+	p.base = math.random(margin, SkyH() - p.gap - margin)
+	p.gapY = p.base
 end
 
 local function DrawPipe(p)
 	p.top:SetPoint("TOPLEFT", canvas, "TOPLEFT", p.x, 0)
 	p.top:SetSize(PIPE_W, math.max(1, p.gapY))
 	p.topLip:SetPoint("TOPLEFT", canvas, "TOPLEFT", p.x - 4, -(p.gapY - 12))
-	local bh = SkyH() - (p.gapY + GAP)
-	p.bot:SetPoint("TOPLEFT", canvas, "TOPLEFT", p.x, -(p.gapY + GAP))
+	local bh = SkyH() - (p.gapY + p.gap)
+	p.bot:SetPoint("TOPLEFT", canvas, "TOPLEFT", p.x, -(p.gapY + p.gap))
 	p.bot:SetSize(PIPE_W, math.max(1, bh))
-	p.botLip:SetPoint("TOPLEFT", canvas, "TOPLEFT", p.x - 4, -(p.gapY + GAP))
+	p.botLip:SetPoint("TOPLEFT", canvas, "TOPLEFT", p.x - 4, -(p.gapY + p.gap))
 end
 
 local function DrawBird()
@@ -185,7 +205,8 @@ function G.Update(dt)
 	local rightmost = -math.huge
 	for _, p in ipairs(pipes) do rightmost = math.max(rightmost, p.x) end
 	for _, p in ipairs(pipes) do
-		p.x = p.x - SPEED * dt
+		p.x = p.x - Speed() * dt
+		if p.amp > 0 then p.gapY = p.base + math.sin(t * p.freq + p.phase) * p.amp end
 		if p.x < -PIPE_W - 8 then
 			PlacePipe(p, rightmost + SPACING)
 			rightmost = p.x
@@ -193,7 +214,7 @@ function G.Update(dt)
 		-- collision (a little forgiving)
 		local m = 2
 		if BIRD_X + BIRD - m > p.x and BIRD_X + m < p.x + PIPE_W then
-			if y + m < p.gapY or y + BIRD - m > p.gapY + GAP then
+			if y + m < p.gapY or y + BIRD - m > p.gapY + p.gap then
 				DrawPipe(p)
 				DrawBird()
 				Die()
