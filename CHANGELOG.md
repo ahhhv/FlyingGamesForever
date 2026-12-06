@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0-beta1
+
+- New game, in beta: **Rifleman**, a side-scrolling run and gun. A dwarf rifleman fights through three stages (Westfall fields, a mine, a pirate ship) against Defias bandits and gunners, goblin bombers, pirates and cannons, with a boss at the end of each: a harvest golem, a goblin shredder and Captain Redsail. Pixel-art sprites, weapon crates (machine gun, shotgun, grenades), a knife stab at point blank, platforms, and the furthest stage you reach is remembered.
+- The menu now has three columns to fit fifteen games.
+
 ## 0.6.0
 
 - **Invaders** replaces Fishing: waves of invaders march down, shields wear away under fire, and a saucer crosses the top now and then for bonus points. Faster with every wave.

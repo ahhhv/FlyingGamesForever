@@ -6,7 +6,7 @@ Flight paths are long. Now they're fun.
 
 When you take a flight path in WoW: Forever, a small arcade window asks if you fancy a game. Pick one and play until you land: the window closes on its own when the flight ends. You can also play at any time from the minimap button.
 
-## Fourteen retro games
+## Fifteen retro games
 
 - **Blocks**: fit the falling pieces and clear lines. Next-piece preview, ghost piece and levels.
 - **Flap**: keep the gryphon flying between the towers.
@@ -22,6 +22,7 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **Crates**: push every crate onto a goal, across 155 levels. Solved levels are remembered, and you can pick any level you've unlocked.
 - **Runes**: watch the four elemental runes light up and repeat the sequence, one more each round.
 - **Invaders**: shoot down the waves before they land, behind shields that wear away.
+- **Rifleman** (beta): a run and gun across three stages, each with a boss.
 
 ## Features
 
@@ -51,6 +52,7 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 | Crates | Arrows or WASD to move, Z undo, R restart, L level list |
 | Runes | Arrows, WASD or click the runes |
 | Invaders | Left/Right or A/D to move, Space to shoot |
+| Rifleman | Arrows to move and aim (Up/Down in the air), Space to jump (Down + Space drops from a platform), Z/J to shoot, X/K for a grenade |
 
 ## Download
 

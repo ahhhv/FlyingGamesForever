@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Fourteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker, gem swap, bubble shooter, 2048, bombs, a ghost maze, a murloc road-and-river crossing, crate pushing, elemental runes and invaders.
-## Notes-esES: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales e invasores.
-## Notes-esMX: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales e invasores.
+## Notes: Fifteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, paddle tennis, snake, brick breaker, gem swap, bubble shooter, 2048, bombs, a ghost maze, a murloc road-and-river crossing, crate pushing, elemental runes, invaders and a run and gun with bosses.
+## Notes-esES: Quince minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales, invasores y un run and gun con jefes.
+## Notes-esMX: Quince minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, tenis de raquetas, serpiente, rompeladrillos, gemas, burbujas, 2048, bombas, comecocos, un múrloc que cruza el camino y el río, cajas, runas elementales, invasores y un run and gun con jefes.
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -32,5 +32,7 @@ CratesLevels.lua
 Crates.lua
 Runes.lua
 Invaders.lua
+RiflemanFrames.lua
+Rifleman.lua
 Minimap.lua
 Options.lua

@@ -233,16 +233,17 @@ local function Build()
 	subText:SetPoint("TOP", questionText, "BOTTOM", 0, -8)
 
 	local colors = { ns.C.cyan, ns.C.amber, ns.C.pink }
-	local BW, BH, GAPX, GAPY, TOPY = 178, 28, 10, 6, -58
-	local rows = math.ceil(#ns.gameOrder / 2)
+	local NCOL, BW, BH, GAPX, GAPY, TOPY = 3, 118, 32, 7, 8, -62
+	local rows = math.ceil(#ns.gameOrder / NCOL)
 	for i, id in ipairs(ns.gameOrder) do
 		local g = ns.games[id]
 		local col = colors[(i - 1) % #colors + 1]
 		local b = ns.Button(menu, L[g.name], BW, BH, function() StartGame(id) end, col)
-		local cx = ((i - 1) % 2 == 0) and -(BW + GAPX) / 2 or (BW + GAPX) / 2
-		local ry = TOPY - math.floor((i - 1) / 2) * (BH + GAPY)
+		local c = (i - 1) % NCOL
+		local cx = (c - (NCOL - 1) / 2) * (BW + GAPX)
+		local ry = TOPY - math.floor((i - 1) / NCOL) * (BH + GAPY)
 		b:SetPoint("TOP", cx, ry)
-		b.label:SetFont(FONT, 14, "OUTLINE, MONOCHROME")
+		b.label:SetFont(FONT, 13, "OUTLINE, MONOCHROME")
 		b.onEnter = function() descText:SetText(L[g.desc]) end
 		b.onLeave = function() descText:SetText("") end
 	end
