@@ -18,7 +18,7 @@ local LEVELS = {
 local TOP = -30
 
 local G = { name = "Mines", desc = "Clear the field without touching a mine.",
-	help = "Click: open   Right-click: flag   Click a number: open around it   1/2/3: level   N: new" }
+	help = "Click: open   Right-click: flag   Click a number: open around it   1/2/3: level" }
 
 local NUM_COLORS = {
 	{ 0.35, 0.6, 1 }, { 0.35, 0.85, 0.4 }, { 1, 0.35, 0.35 }, { 0.7, 0.45, 1 },
@@ -42,8 +42,8 @@ end
 local function Message()
 	local show = state == "won" or state == "lost"
 	shade:SetShown(show) msg:SetShown(show) msg2:SetShown(show)
-	if state == "won" then msg:SetText(L["Field cleared!"]) msg2:SetText(string.format(L["In %d seconds   N: new game"], math.floor(time)))
-	elseif state == "lost" then msg:SetText(L["Boom!"]) msg2:SetText(L["N: new game"]) end
+	if state == "won" then msg:SetText(L["Field cleared!"]) msg2:SetText(string.format(L["In %d seconds   R: new game"], math.floor(time)))
+	elseif state == "lost" then msg:SetText(L["Boom!"]) msg2:SetText(L["R: new game"]) end
 end
 
 local function PlaceMines(sc, sr)
@@ -247,6 +247,8 @@ end
 function G.Start() NewGame(levelNo or 1) end
 
 function G.Stop() end
+function G.Restart() NewGame() end
+function G.IsOver() return state ~= "play" end
 
 function G.Update(dt)
 	if state == "play" and placed then
@@ -258,7 +260,7 @@ end
 function G.KeyDown(key)
 	local n = tonumber(key)
 	if n and LEVELS[n] then NewGame(n) return true end
-	if key == "N" or (state ~= "play" and (key == "SPACE" or key == "ENTER")) then NewGame() return true end
+	if (state ~= "play" and (key == "SPACE" or key == "ENTER")) then NewGame() return true end
 	return false
 end
 

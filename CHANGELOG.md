@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0
+
+Everything from the 0.7.0 betas, plus:
+
+- The window can be made bigger or smaller: a "Window size" slider in the settings (60% to 250%), Ctrl + mouse wheel over the window, or dragging its bottom-right corner. The size is remembered.
+- Mahjong's tiles are much bigger and fill the board.
+- R restarts the game in every game, after asking in a box over the game (Enter yes, Esc no). When the game is already over it restarts straight away. N is no longer used for a new game.
+
+In short, since 0.6.0: new games Solitaire, Mahjong, Pairs, Mines and Balloons; Flap is harder; Paddle, Bombs, Maze, Runes and Invaders are gone.
+
 ## 0.7.0-beta4
 
 - Four new games:

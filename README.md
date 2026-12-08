@@ -28,12 +28,15 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - Offered when a flight starts, and available any time from the minimap button (left-click to play, right-click for settings, drag to move it).
 - In flight, the window only takes the keys the game uses. On the ground it keeps every key while you play, so you don't walk off.
 - Entering combat pauses the game and hides the window; reopen it from the minimap button.
-- Movable window that remembers its position.
+- Movable window that remembers its position, and can be made bigger or smaller: a slider in the settings, Ctrl + mouse wheel over the window, or dragging its bottom-right corner.
+- R restarts the game you're playing (after asking), in every game.
 - No slash commands: everything is in Esc > Options > AddOns > Flying Games Forever.
 - Retro sound effects (can be turned off in the settings).
 - English and Spanish.
 
 ## Controls
+
+In every game: R restarts (after asking), Esc goes back to the menu.
 
 | Game | Keys |
 |---|---|
@@ -43,14 +46,14 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 | Bricks | Left/Right, A/D or the mouse; Space launches |
 | Gems | Click two neighbouring gems; H for a hint |
 | Bubbles | Left/Right or the mouse to aim; Space, Up or click to shoot |
-| 2048 | Arrows or WASD; N for a new game |
+| 2048 | Arrows or WASD |
 | Murloc | Arrows or WASD to hop |
-| Crates | Arrows or WASD to move, Z undo, R restart, L level list |
+| Crates | Arrows or WASD to move, Z undo, L level list |
 | Balloons | Left/Right to move, Space/Up to shoot |
-| Solitaire | Click a card and then where it goes; right-click or double-click sends it to its foundation; Z undo, D draw 1/3, N new |
-| Mahjong | Click two free matching tiles; H hint, S shuffle, Z undo, 1/2 layout, N new |
-| Pairs | Click two cards; 1/2/3 size, N new |
-| Mines | Click to open, right-click to flag, click a number to open around it; 1/2/3 level, N new |
+| Solitaire | Click a card and then where it goes; right-click or double-click sends it to its foundation; Z undo, D draw 1/3 |
+| Mahjong | Click two free matching tiles; H hint, S shuffle, Z undo, 1/2 layout |
+| Pairs | Click two cards; 1/2/3 size |
+| Mines | Click to open, right-click to flag, click a number to open around it; 1/2/3 level |
 
 ## Download
 

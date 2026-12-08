@@ -15,7 +15,7 @@ local MAX_TILE = 28
 local PER_PAGE, COLS = 40, 8
 
 local G = { name = "Crates", desc = "Push every crate onto a goal.",
-	help = "Arrows: move   Z: undo   R: restart   L: levels" }
+	help = "Arrows: move   Z: undo   L: levels" }
 
 local COL = {
 	wall = { 0.32, 0.34, 0.48 }, wallHi = { 0.46, 0.48, 0.64 },
@@ -312,6 +312,13 @@ function G.Start()
 end
 
 function G.Stop() state = "ready" end
+function G.Restart()
+	if state == "pick" then return end
+	Load(levelNo)
+	state = "play"
+	Render()
+	Message()
+end
 
 function G.Update()
 	if state == "play" or state == "won" or state == "ready" then Render() end
@@ -343,7 +350,6 @@ function G.KeyDown(key)
 	local d = DIRS[key]
 	if d then Try(d[1], d[2]) return true end
 	if key == "Z" then Undo() return true end
-	if key == "R" then Load(levelNo) return true end
 	return false
 end
 

@@ -20,7 +20,7 @@ local RANKS = { "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"
 local RED = { false, true, true, false }
 
 local G = { name = "Solitaire", desc = "Klondike: build the suits from Ace to King.",
-	help = "Click a card, then where it goes   Right-click: to its foundation   Z: undo   D: draw 1/3   N: new" }
+	help = "Click a card, then where it goes   Right-click: to its foundation   Z: undo   D: draw 1/3" }
 
 local frame, hud, drawBtn, slots, cardsF, msg, msg2, shade
 local stock, waste, found, tab, sel, history, drawN, moves, time, state, autoT, lastClick
@@ -28,7 +28,7 @@ local stock, waste, found, tab, sel, history, drawN, moves, time, state, autoT, 
 local function Message()
 	local show = state == "won"
 	shade:SetShown(show) msg:SetShown(show) msg2:SetShown(show)
-	if show then msg:SetText(L["Solved!"]) msg2:SetText(string.format(L["%d moves in %d seconds   N: new game"], moves, math.floor(time))) end
+	if show then msg:SetText(L["Solved!"]) msg2:SetText(string.format(L["%d moves in %d seconds   R: new game"], moves, math.floor(time))) end
 end
 
 local function Suit(tex, s)
@@ -352,6 +352,8 @@ function G.Start()
 end
 
 function G.Stop() end
+function G.Restart() NewGame() end
+function G.IsOver() return state == "won" end
 
 function G.Update(dt)
 	if state ~= "play" then return end
@@ -372,7 +374,7 @@ function G.Update(dt)
 end
 
 function G.KeyDown(key)
-	if key == "N" or (state == "won" and (key == "SPACE" or key == "ENTER")) then NewGame() return true end
+	if (state == "won" and (key == "SPACE" or key == "ENTER")) then NewGame() return true end
 	if key == "Z" then Undo() return true end
 	if key == "D" then drawN = drawN == 1 and 3 or 1 NewGame() return true end
 	if key == "SPACE" then if state == "play" then Draw() end return true end

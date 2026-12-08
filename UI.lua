@@ -11,6 +11,8 @@
 --   Start()  Stop()                  shown / hidden
 --   Pause()                          optional: put the game on hold (combat)
 --   Update(dt)                       every frame while shown
+--   Restart()                        optional: R (after asking); default Stop() + Start()
+--   IsOver() -> bool                 optional: true when R needn't ask (game finished)
 --   KeyDown(key) -> handled          KeyUp(key)
 --
 -- Opened two ways: offered on take-off ("flight": closes on landing) or from
@@ -116,7 +118,8 @@ end
 local AREA_W, AREA_H = 380, 360
 ns.AREA_W, ns.AREA_H = AREA_W, AREA_H
 
-local win, menu, area, footer, helpText, questionText, subText, descText
+local win, menu, area, footer, helpText, questionText, subText, descText, ask
+local MIN_SCALE, MAX_SCALE = 0.6, 2.5
 local current      -- the game being played, or nil on the menu
 local openedBy     -- "flight" or "button"
 local suspended    -- hidden by combat with a game on hold
@@ -136,7 +139,12 @@ local function CanSetKeys()
 	return win.SetPropagateKeyboardInput and not (InCombatLockdown and InCombatLockdown())
 end
 
+local function HideAsk()
+	if ask then ask:Hide() end
+end
+
 local function StopGame()
+	HideAsk()
 	if current then
 		current.Stop()
 		current.frame:Hide()
@@ -145,7 +153,7 @@ local function StopGame()
 end
 
 local function ShowFooter(g)
-	helpText:SetText(L[g.help] .. "\n" .. L["Esc: back to the menu"])
+	helpText:SetText(L[g.help] .. "\n" .. L["R: restart   Esc: back to the menu"])
 	footer:Show()
 end
 
@@ -161,6 +169,34 @@ local function StartGame(id)
 	g.Start()
 end
 
+-- restart the game in play: asks first unless the game is already over
+local function DoRestart()
+	HideAsk()
+	if not current then return end
+	if current.Restart then current.Restart() else current.Stop() current.Start() end
+end
+
+local function AskRestart()
+	if not current then return end
+	if current.IsOver and current.IsOver() then DoRestart() return end
+	ask:Show()
+end
+
+-- window size: the whole window is scaled, keeping its top-left corner in place
+function ns.ApplyScale(s)
+	s = math.floor(math.max(MIN_SCALE, math.min(MAX_SCALE, s or 1)) * 100 + 0.5) / 100
+	if FlyingGamesForeverDB then ns.SetOpt("scale", s) end
+	if not win then return end
+	local old = win:GetScale()
+	local l, t = win:GetLeft(), win:GetTop()
+	win:SetScale(s)
+	if l and t and old and old > 0 then
+		win:ClearAllPoints()
+		win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l * old / s, t * old / s)
+		SavePos()
+	end
+end
+
 local function Build()
 	win = CreateFrame("Frame", "FlyingGamesForeverFrame", UIParent, "BackdropTemplate")
 	win:SetSize(AREA_W + 24, AREA_H + 86)
@@ -171,6 +207,15 @@ local function Build()
 	win:EnableKeyboard(true)
 	win:Hide()
 	Box(win, ns.C.bg, ns.C.cyan, 2)
+	win:SetScale(ns.Opt("scale"))
+
+	-- Ctrl + mouse wheel: bigger / smaller
+	if win.EnableMouseWheel then
+		win:EnableMouseWheel(true)
+		win:SetScript("OnMouseWheel", function(_, delta)
+			if IsControlKeyDown and IsControlKeyDown() then ns.ApplyScale((win:GetScale() or 1) + delta * 0.1) end
+		end)
+	end
 
 	local pos = FlyingGamesForeverDB and FlyingGamesForeverDB.pos
 	if pos then win:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else win:SetPoint("CENTER", UIParent, "CENTER", 0, 60) end
@@ -203,7 +248,7 @@ local function Build()
 	if area.SetClipsChildren then area:SetClipsChildren(true) end
 	area:EnableMouse(true)
 	area:SetScript("OnMouseDown", function()
-		if current then current.KeyDown("CLICK") end
+		if current and not ask:IsShown() then current.KeyDown("CLICK") end
 	end)
 	area:SetScript("OnMouseUp", function()
 		if current and current.KeyUp then current.KeyUp("CLICK") end
@@ -212,7 +257,7 @@ local function Build()
 	-- footer (only while playing)
 	footer = CreateFrame("Frame", nil, win)
 	footer:SetPoint("BOTTOMLEFT", 12, 8)
-	footer:SetPoint("BOTTOMRIGHT", -12, 8)
+	footer:SetPoint("BOTTOMRIGHT", -24, 8)
 	footer:SetHeight(34)
 	footer:Hide()
 	local back = ns.Button(footer, L["Menu"], 64, 20, function() ns.ShowMenu() end)
@@ -223,6 +268,51 @@ local function Build()
 	helpText:SetJustifyH("LEFT")
 	helpText:SetHeight(34)
 	helpText:SetSpacing(2)
+
+	-- size grip in the bottom-right corner: drag to scale the window
+	local grip = CreateFrame("Button", nil, win)
+	grip:SetSize(16, 16)
+	grip:SetPoint("BOTTOMRIGHT", -3, 3)
+	grip:SetFrameLevel(win:GetFrameLevel() + 20)
+	grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+	grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+	grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+	local drag
+	grip:SetScript("OnMouseDown", function()
+		local cx, cy = GetCursorPosition()
+		local u = UIParent:GetEffectiveScale()
+		drag = { x = cx / u, y = cy / u, s = win:GetScale() or 1 }
+	end)
+	grip:SetScript("OnMouseUp", function() drag = nil end)
+	grip:SetScript("OnHide", function() drag = nil end)
+	grip:SetScript("OnUpdate", function()
+		if not drag then return end
+		local cx, cy = GetCursorPosition()
+		local u = UIParent:GetEffectiveScale()
+		local w, h = win:GetWidth(), win:GetHeight()
+		-- how far the corner was pulled, right and down, in window units
+		local grow = ((cx / u - drag.x) / w + (drag.y - cy / u) / h) / 2
+		ns.ApplyScale(drag.s * (1 + grow))
+	end)
+
+	-- "restart?" box over the game; the game waits while it's shown
+	ask = CreateFrame("Frame", nil, win, "BackdropTemplate")
+	ask:SetSize(250, 96)
+	ask:SetPoint("CENTER", area, "CENTER")
+	ask:SetFrameLevel(win:GetFrameLevel() + 200)
+	ask:EnableMouse(true)
+	Box(ask, ns.C.bg, ns.C.amber, 2)
+	ask:Hide()
+	local askText = ns.Text(ask, 14, ns.C.amber)
+	askText:SetPoint("TOP", 0, -14)
+	askText:SetText(L["Restart the game?"])
+	local yes = ns.Button(ask, L["Yes"], 80, 22, DoRestart, ns.C.cyan)
+	yes:SetPoint("TOPRIGHT", ask, "TOP", -6, -40)
+	local no = ns.Button(ask, L["No"], 80, 22, HideAsk, ns.C.pink)
+	no:SetPoint("TOPLEFT", ask, "TOP", 6, -40)
+	local askHint = ns.Text(ask, 10, ns.C.dim)
+	askHint:SetPoint("BOTTOM", 0, 10)
+	askHint:SetText(L["Enter: yes   Esc: no"])
 
 	-- menu: a grid of games, the hovered one described underneath
 	menu = CreateFrame("Frame", nil, area)
@@ -258,7 +348,14 @@ local function Build()
 	-- walk off or open the chat); in flight only the keys the game uses.
 	win:SetScript("OnKeyDown", function(_, key)
 		local handled = false
-		if key == "ESCAPE" then
+		if ask:IsShown() then
+			handled = true
+			if key == "ENTER" or key == "Y" or key == "S" or key == "R" then DoRestart()
+			elseif key == "ESCAPE" or key == "N" then HideAsk() end
+		elseif key == "R" and current then
+			handled = true
+			AskRestart()
+		elseif key == "ESCAPE" then
 			handled = true
 			if current then ns.ShowMenu() else ns.CloseWindow() end
 		elseif current then
@@ -280,7 +377,7 @@ local function Build()
 				if not ns.Flying() then ns.CloseWindow() return end
 			end
 		end
-		if current then current.Update(math.min(elapsed, 0.05)) end
+		if current and not ask:IsShown() then current.Update(math.min(elapsed, 0.05)) end
 	end)
 	win:SetScript("OnHide", function()
 		if not suspended then StopGame() end

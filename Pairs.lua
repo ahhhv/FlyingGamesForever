@@ -15,7 +15,7 @@ local TOP = -30
 local FLIP_TIME, SHOW_TIME = 0.14, 0.8
 
 local G = { name = "Pairs", desc = "Find the matching pairs of game icons.",
-	help = "Click two cards to turn them over   1/2/3: size   N: new game" }
+	help = "Click two cards to turn them over   1/2/3: size" }
 
 local frame, cards, hud, sizeBtns, msg, msg2, shade
 local size, deck, open, matched, moves, time, state, waitT
@@ -25,7 +25,7 @@ local function Message()
 	shade:SetShown(show) msg:SetShown(show) msg2:SetShown(show)
 	if show then
 		msg:SetText(L["All pairs found!"])
-		msg2:SetText(string.format(L["%d moves in %d seconds   N: new game"], moves, math.floor(time)))
+		msg2:SetText(string.format(L["%d moves in %d seconds   R: new game"], moves, math.floor(time)))
 	end
 end
 
@@ -152,6 +152,8 @@ end
 function G.Start() NewGame(size or 2) end
 
 function G.Stop() end
+function G.Restart() NewGame() end
+function G.IsOver() return state == "won" end
 
 function G.Update(dt)
 	if state == "play" then time = time + dt end
@@ -172,7 +174,7 @@ end
 function G.KeyDown(key)
 	local n = tonumber(key)
 	if n and SIZES[n] then NewGame(n) return true end
-	if key == "N" or (state == "won" and (key == "SPACE" or key == "ENTER")) then NewGame() return true end
+	if (state == "won" and (key == "SPACE" or key == "ENTER")) then NewGame() return true end
 	return false
 end
 

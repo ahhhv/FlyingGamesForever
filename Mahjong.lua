@@ -11,16 +11,18 @@
 local _, ns = ...
 local L = ns.L
 
-local TW, TH, LIFT = 24, 30, 3
-local TOP = -34
+local TW, TH, LIFT = 24, 30, 4
+local TOP = -30
+local ROOM_H = 326 -- height left for the board under the buttons
 
 local G = { name = "Mahjong", desc = "Clear the pyramid by removing matching free tiles.",
-	help = "Click two free matching tiles   H: hint   S: shuffle   Z: undo   1/2: layout   N: new" }
+	help = "Click two free matching tiles   H: hint   S: shuffle   Z: undo   1/2: layout" }
 
--- layouts: layers of { cols, rows, first col, first row } on a common grid
+-- layouts: layers of { cols, rows, first col, first row } on a common grid;
+-- tw/th: tile size, as big as the area allows
 local LAYOUTS = {
-	{ name = "Small pyramid", layers = { { 8, 6, 0, 0 }, { 6, 3, 1, 1 }, { 3, 2, 2, 2 } } },
-	{ name = "Big pyramid", layers = { { 12, 8, 0, 0 }, { 8, 4, 2, 2 }, { 4, 3, 4, 2 }, { 2, 2, 5, 3 } } },
+	{ name = "Small pyramid", tw = 40, th = 50, layers = { { 8, 6, 0, 0 }, { 6, 3, 1, 1 }, { 3, 2, 2, 2 } } },
+	{ name = "Big pyramid", tw = 29, th = 36, layers = { { 12, 8, 0, 0 }, { 8, 4, 2, 2 }, { 4, 3, 4, 2 }, { 2, 2, 5, 3 } } },
 }
 
 local frame, board, tilesF, hud, layoutBtns, msg, msg2, shade
@@ -29,8 +31,8 @@ local layoutNo, tiles, index, sel, history, hint, hintT, state, time
 local function Message()
 	local show = state ~= "play"
 	shade:SetShown(show) msg:SetShown(show) msg2:SetShown(show)
-	if state == "won" then msg:SetText(L["Board cleared!"]) msg2:SetText(string.format(L["In %d seconds   N: new game"], math.floor(time)))
-	elseif state == "stuck" then msg:SetText(L["No moves left"]) msg2:SetText(L["S: shuffle   Z: undo   N: new game"]) end
+	if state == "won" then msg:SetText(L["Board cleared!"]) msg2:SetText(string.format(L["In %d seconds   R: new game"], math.floor(time)))
+	elseif state == "stuck" then msg:SetText(L["No moves left"]) msg2:SetText(L["S: shuffle   Z: undo   R: new game"]) end
 end
 
 local function At(gx, gy, layer)
@@ -104,13 +106,28 @@ local function Paint()
 	hud:SetText(string.format("%s %d   %s %d", L["Tiles"], #Remaining(), L["Time"], math.floor(time)))
 end
 
+local function SizeTile(b)
+	b:SetSize(TW + LIFT, TH + LIFT)
+	b.side:SetSize(TW, TH)
+	b.side:SetPoint("TOPLEFT", LIFT, -LIFT)
+	b.edge:SetSize(TW, TH)
+	b.face:SetSize(TW - 2, TH - 2)
+	local isz = TW - 6
+	b.icon:SetSize(isz, isz)
+	b.icon:SetPoint("TOP", b.face, "TOP", 0, -math.floor((TH - 2 - isz) / 2))
+	b.glow:SetSize(TW, TH)
+end
+
 local function Build()
 	for _, b in ipairs(tilesF) do b:Hide() end
 	tiles, index = {}, {}
 	local lay = LAYOUTS[layoutNo]
+	TW, TH = lay.tw, lay.th
+	for _, b in ipairs(tilesF) do SizeTile(b) end
 	local base = lay.layers[1]
 	local x0 = (ns.AREA_W - base[1] * TW) / 2 + #lay.layers * LIFT / 2
-	local y0 = TOP - (310 - base[2] * TH) / 2
+	local nl = #lay.layers
+	local y0 = TOP - math.max(0, (ROOM_H - base[2] * TH - nl * LIFT) / 2) - (nl - 1) * LIFT
 	local n = 0
 	for li, l in ipairs(lay.layers) do
 		for row = 0, l[2] - 1 do
@@ -204,18 +221,16 @@ function G.Create(area)
 	for i = 1, 144 do
 		local b = CreateFrame("Button", nil, board)
 		b:SetSize(TW + LIFT, TH + LIFT)
-		local side = ns.Rect(b, { 0.55, 0.48, 0.35 }, "BACKGROUND")
-		side:SetPoint("TOPLEFT", LIFT, -LIFT) side:SetSize(TW, TH)
-		local edge = ns.Rect(b, { 0.15, 0.12, 0.08 }, "BORDER")
-		edge:SetPoint("TOPLEFT", 0, 0) edge:SetSize(TW, TH)
+		b.side = ns.Rect(b, { 0.55, 0.48, 0.35 }, "BACKGROUND")
+		b.edge = ns.Rect(b, { 0.15, 0.12, 0.08 }, "BORDER")
+		b.edge:SetPoint("TOPLEFT", 0, 0)
 		b.face = ns.Rect(b, { 0.95, 0.92, 0.82 }, "ARTWORK")
-		b.face:SetPoint("TOPLEFT", 1, -1) b.face:SetSize(TW - 2, TH - 2)
+		b.face:SetPoint("TOPLEFT", 1, -1)
 		b.icon = b:CreateTexture(nil, "ARTWORK", nil, 1)
-		b.icon:SetPoint("TOP", b.face, "TOP", 0, -3)
-		b.icon:SetSize(TW - 6, TW - 6)
 		b.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 		b.glow = ns.Rect(b, { 1, 0.85, 0.2, 0.45 }, "OVERLAY")
-		b.glow:SetPoint("TOPLEFT", 0, 0) b.glow:SetSize(TW, TH)
+		b.glow:SetPoint("TOPLEFT", 0, 0)
+		SizeTile(b)
 		b:SetScript("OnClick", function(self) Click(self.tile) end)
 		b:Hide()
 		tilesF[i] = b
@@ -234,6 +249,8 @@ function G.Create(area)
 end
 
 function G.Start() NewGame(layoutNo or 1) end
+function G.Restart() NewGame() end
+function G.IsOver() return state == "won" end
 
 function G.Stop() end
 
@@ -246,7 +263,6 @@ end
 function G.KeyDown(key)
 	local n = tonumber(key)
 	if n and LAYOUTS[n] then NewGame(n) return true end
-	if key == "N" then NewGame() return true end
 	if key == "S" then Shuffle() return true end
 	if key == "Z" then Undo() return true end
 	if key == "H" then

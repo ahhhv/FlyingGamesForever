@@ -32,6 +32,18 @@ function ns.SetUpOptions()
 		function() ns.UpdateMinimapButton() end)
 	Check("sound", L["Sounds"], L["Play the games' sounds."])
 
+	-- window size slider (also Ctrl + mouse wheel or the corner grip)
+	pcall(function()
+		if not (Settings.RegisterProxySetting and Settings.CreateSlider and Settings.CreateSliderOptions) then return end
+		local setting = Settings.RegisterProxySetting(category, "FLYINGGAMESFOREVER_scale", "number", L["Window size"], 1,
+			function() return ns.Opt("scale") end, function(v) ns.ApplyScale(v) end)
+		local o = Settings.CreateSliderOptions(0.6, 2.5, 0.05)
+		if o.SetLabelFormatter and MinimalSliderWithSteppersMixin then
+			o:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(v) return string.format("%d%%", v * 100 + 0.5) end)
+		end
+		Settings.CreateSlider(category, setting, o, L["Make the games window bigger or smaller. Also Ctrl + mouse wheel over the window, or drag its bottom-right corner."])
+	end)
+
 	local layout = SettingsPanel and SettingsPanel.GetLayout and SettingsPanel:GetLayout(category)
 	local function Button(name, text, tip, fn)
 		if not (layout and CreateSettingsButtonInitializer) then return end

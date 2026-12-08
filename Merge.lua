@@ -14,7 +14,7 @@ local BX, BY = (ns.AREA_W - SIZE) / 2, -30
 local SLIDE_TIME, POP_TIME = 0.09, 0.12
 
 local G = { name = "2048", desc = "Slide and merge the tiles up to 2048.",
-	help = "Arrows or WASD: slide   N: new game" }
+	help = "Arrows or WASD: slide" }
 
 -- tile colours by value (log2), then text colour
 local TILE = {
@@ -246,6 +246,7 @@ function G.Start()
 end
 
 function G.Stop() state = "ready" end
+function G.IsOver() return state == "over" end
 
 function G.Update(dt)
 	if animT > 0 then animT = math.max(0, animT - dt) end
@@ -277,8 +278,8 @@ function G.KeyDown(key)
 		end
 		return true
 	end
-	if key == "SPACE" or key == "ENTER" or key == "N" then
-		if state == "over" or key == "N" then NewGame() G.wonShown = false state = "play" Message() end
+	if key == "SPACE" or key == "ENTER" then
+		if state == "over" then NewGame() G.wonShown = false state = "play" Message() end
 		return true
 	end
 	return false
