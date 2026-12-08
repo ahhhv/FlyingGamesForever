@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+
+- Threads: when every colour is joined but some cells are still empty, a note says so and the empty cells blink for a few seconds, so it's clear what's missing to finish the board.
+
 ## 0.8.0
 
 - Two new games:

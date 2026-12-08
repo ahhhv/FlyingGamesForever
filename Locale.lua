@@ -161,6 +161,7 @@ if locale == "esES" or locale == "esMX" then
 	L["Drag from a dot to its pair   Z: undo   C: clear   1-5: size"] = "Arrastra de un punto a su pareja   Z: deshacer   C: borrar   1-5: tamaño"
 	L["Filled"] = "Lleno"
 	L["Board complete!"] = "¡Tablero completo!"
+	L["All joined, but there are empty cells left"] = "Todo unido, pero quedan casillas vacías"
 	L["In %d seconds   R: new board"] = "En %d segundos   R: tablero nuevo"
 
 	-- Four in a Row

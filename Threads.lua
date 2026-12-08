@@ -24,10 +24,12 @@ local COLORS = {
 local G = { name = "Threads", desc = "Join the matching dots and fill the whole board.",
 	help = "Drag from a dot to its pair   Z: undo   C: clear   1-5: size" }
 
-local frame, hud, sizeBtns, cellsF, msg, msg2, shade
+local frame, hud, sizeBtns, cellsF, msg, msg2, shade, note, noteBg
 local sizeNo, n, cell, x0, y0
 local dots, owner, paths, ncol, history, state, time
 local active, drawing, before, solution
+local noteT = 0     -- "everything joined, but there are empty cells": seconds left
+local NOTE_TIME = 3
 
 --------------------------------------------------------------------------------
 -- board generation
@@ -317,17 +319,29 @@ local function Layout()
 	end
 end
 
+-- the note and the empty cells blinking while it shows
+local function ShowNote()
+	local on = noteT > 0 and state == "play"
+	note:SetShown(on) noteBg:SetShown(on)
+	if not on then return end
+	local a = 0.12 + 0.22 * (0.5 + 0.5 * math.sin(noteT * 9))
+	for i = 1, n * n do
+		if not owner[i] then cellsF[i].tint:SetColorTexture(1, 0.75, 0.2, a) end
+	end
+end
+
 local function NewGame(s)
 	sizeNo = s or sizeNo or 1
 	n = SIZES[sizeNo]
 	Generate()
 	owner, paths, history = {}, {}, {}
 	for col = 1, ncol do paths[col] = {} end
-	active, drawing, time = nil, false, 0
+	active, drawing, time, noteT = nil, false, 0, 0
 	state = "play"
 	for i, b in ipairs(sizeBtns) do b.label:SetTextColor(i == sizeNo and 1 or 0.6, i == sizeNo and 0.75 or 0.6, i == sizeNo and 0.2 or 0.7) end
 	Layout()
 	Message()
+	ShowNote()
 	Paint()
 end
 
@@ -350,6 +364,8 @@ local function Begin()
 		return
 	end
 	active, drawing = col, true
+	noteT = 0
+	ShowNote()
 	Paint()
 end
 
@@ -364,10 +380,15 @@ local function Finish()
 		if Complete(active) then ns.Sound("Pop") end
 	end
 	before, active = nil, nil
-	if Done() == ncol and Filled() == n * n then
-		state = "won"
-		ns.Sound("Win")
-		Message()
+	noteT = 0
+	if Done() == ncol then
+		if Filled() == n * n then
+			state = "won"
+			ns.Sound("Win")
+			Message()
+		else
+			noteT = NOTE_TIME
+		end
 	end
 	Paint()
 end
@@ -435,6 +456,13 @@ function G.Create(area)
 	msg:SetPoint("TOP", shade, "TOP", 0, -10)
 	msg2 = ns.Text(over, 10, ns.C.white)
 	msg2:SetPoint("TOP", msg, "BOTTOM", 0, -8)
+	noteBg = ns.Rect(over, { 0, 0, 0, 0.8 }, "BACKGROUND")
+	noteBg:SetPoint("LEFT", 0, -10) noteBg:SetPoint("RIGHT", 0, -10) noteBg:SetHeight(26)
+	noteBg:Hide()
+	note = ns.Text(over, 12, ns.C.amber)
+	note:SetPoint("CENTER", noteBg, "CENTER")
+	note:SetText(L["All joined, but there are empty cells left"])
+	note:Hide()
 	return frame
 end
 
@@ -446,6 +474,11 @@ function G.IsOver() return state == "won" end
 
 function G.Update(dt)
 	if state == "play" then time = time + dt end
+	if noteT > 0 then
+		noteT = math.max(0, noteT - dt)
+		ShowNote()
+		if noteT == 0 then Paint() end
+	end
 	if drawing then
 		if IsMouseButtonDown and not IsMouseButtonDown("LeftButton") then Finish() return end
 		local c = CellAt(ns.Cursor(frame))
