@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0-beta4
+
+- Four new games:
+  - **Solitaire**: Klondike, drawing one or three cards, with undo, right-click or double-click to send a card to its foundation, and the cards going home on their own once they're all face up.
+  - **Mahjong**: clear a pyramid of 72 or 144 tiles in matching pairs. The faces are game icons; every deal can be solved, and there are hint, shuffle and undo.
+  - **Pairs**: turn over two cards at a time to find the matching game icons, in 4x4, 6x4 or 6x6.
+  - **Mines**: the classic, in easy (9x9), medium (16x16) and hard (24x18). The first click is never a mine, right-click plants a flag and clicking a number opens the cells around it.
+- Removed: Words, Gnomeregan and Rifleman. Balloons keeps its dwarf.
+- Game icons are checked when they're first needed, so a missing icon can never show up as a blank tile.
+
 ## 0.7.0-beta3
 
 - Three new games:

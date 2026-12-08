@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Thirteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, snake, brick breaker, gem swap, bubble shooter, 2048, a murloc crossing, crate pushing, a run and gun, a word game, balloon popping and a Gnomeregan platformer.
-## Notes-esES: Trece minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, un run and gun, palabras, globos y un plataformas en Gnomeregan.
-## Notes-esMX: Trece minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, un run and gun, palabras, globos y un plataformas en Gnomeregan.
+## Notes: Fourteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, snake, brick breaker, gem swap, bubble shooter, 2048, a murloc crossing, crate pushing, balloon popping, solitaire, mahjong, pairs and minesweeper.
+## Notes-esES: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas y buscaminas.
+## Notes-esMX: Catorce minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas y buscaminas.
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -27,13 +27,11 @@ Merge.lua
 Murloc.lua
 CratesLevels.lua
 Crates.lua
-RiflemanFrames.lua
-Rifleman.lua
-WordsList.lua
-Words.lua
 Pang.lua
-GnomeFrames.lua
-GnomeLevels.lua
-Gnome.lua
+Icons.lua
+Pairs.lua
+Mahjong.lua
+Mines.lua
+Klondike.lua
 Minimap.lua
 Options.lua

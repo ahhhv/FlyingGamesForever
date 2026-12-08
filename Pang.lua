@@ -5,7 +5,7 @@
 -- Balloons: shoot the bouncing balloons with a harpoon; they split into smaller
 -- ones until they vanish. 15 levels across Azeroth, with platforms and power-ups
 -- (double harpoon, sticky harpoon, gun, shield, clock, dynamite).
--- The hero is the dwarf from Rifleman (same sprite sheet). The furthest level
+-- The hero is a dwarf (Media/Pang/Dwarf.tga). The furthest level
 -- reached is saved in FlyingGamesForeverDB.pang.
 --------------------------------------------------------------------------------
 
@@ -23,8 +23,19 @@ local BALLOON_VX = 62
 local PLAYER_SPEED = 115
 local ROPE_SPEED = 340
 local DROP_CHANCE = 0.14
-local SPRITES = "Interface\\AddOns\\FlyingGamesForever\\Media\\Rifleman\\"
 local MEDIA = "Interface\\AddOns\\FlyingGamesForever\\Media\\Pang\\"
+
+-- the dwarf's frames in Dwarf.tga: left, right, top, bottom, size
+local DWARF = {
+	dwarf_idle0 = { 0.000000, 0.250000, 0.000000, 0.500000, 64 },
+	dwarf_run0 = { 0.250000, 0.500000, 0.000000, 0.500000, 64 },
+	dwarf_run1 = { 0.500000, 0.750000, 0.000000, 0.500000, 64 },
+	dwarf_run2 = { 0.750000, 1.000000, 0.000000, 0.500000, 64 },
+	dwarf_run3 = { 0.000000, 0.250000, 0.500000, 1.000000, 64 },
+	dwarf_up0 = { 0.250000, 0.500000, 0.500000, 1.000000, 64 },
+	dwarf_dead0 = { 0.500000, 0.750000, 0.500000, 1.000000, 64 },
+	dwarf_dead1 = { 0.750000, 1.000000, 0.500000, 1.000000, 64 },
+}
 
 local G = { name = "Balloons", desc = "Pop the bouncing balloons with your harpoon.",
 	help = "Left/Right: move   Space/Up: shoot   P: pause" }
@@ -115,12 +126,12 @@ local function Ball(p, x, y, r, c, a)
 end
 
 local function Sprite(p, name, x, y, flip, alpha)
-	local f = ns.RG_FRAMES[name]
+	local f = DWARF[name]
 	local t = Get(p)
-	if t.file ~= f[1] then t:SetTexture(SPRITES .. f[1], "CLAMP", "CLAMP", "NEAREST") t.file = f[1] end
-	if flip then t:SetTexCoord(f[3], f[2], f[4], f[5]) else t:SetTexCoord(f[2], f[3], f[4], f[5]) end
+	if t.file ~= "dwarf" then t:SetTexture(MEDIA .. "Dwarf", "CLAMP", "CLAMP", "NEAREST") t.file = "dwarf" end
+	if flip then t:SetTexCoord(f[2], f[1], f[3], f[4]) else t:SetTexCoord(f[1], f[2], f[3], f[4]) end
 	t:SetVertexColor(1, 1, 1, alpha or 1)
-	t:SetSize(f[6], f[6])
+	t:SetSize(f[5], f[5])
 	t:ClearAllPoints()
 	t:SetPoint("BOTTOM", canvas, "TOPLEFT", math.floor(x + 0.5), -math.floor(y + 0.5))
 end
