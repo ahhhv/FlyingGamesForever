@@ -6,7 +6,7 @@ Flight paths are long. Now they're fun.
 
 When you take a flight path in WoW: Forever, a small arcade window asks if you fancy a game. Pick one and play until you land: the window closes on its own when the flight ends. You can also play at any time from the minimap button.
 
-## Fourteen retro games
+## Sixteen retro games
 
 - **Blocks**: fit the falling pieces and clear lines. Next-piece preview, ghost piece and levels.
 - **Flap**: keep the gryphon flying between the towers, which narrow, speed up and start moving as you go.
@@ -17,11 +17,13 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **2048**: slide and merge the tiles all the way up to 2048.
 - **Murloc**: hop a murloc across the road and the river to fill the five pools before time runs out.
 - **Crates**: push every crate onto a goal, across 155 levels. Solved levels are remembered, and you can pick any level you've unlocked.
-- **Balloons** (beta): pop the bouncing balloons with your harpoon, across 15 levels with power-ups.
-- **Solitaire** (beta): Klondike, drawing one or three, with undo and auto-finish.
-- **Mahjong** (beta): clear a pyramid of 72 or 144 game-icon tiles in pairs.
-- **Pairs** (beta): find the matching game icons, in three sizes.
-- **Mines** (beta): the classic minesweeper, in three sizes.
+- **Balloons**: pop the bouncing balloons with your harpoon, across 15 levels with power-ups.
+- **Solitaire**: Klondike, drawing one or three, with undo and auto-finish.
+- **Mahjong**: clear a pyramid of 72 or 144 game-icon tiles in pairs.
+- **Pairs**: find the matching game icons, in three sizes.
+- **Mines**: the classic minesweeper, in three sizes.
+- **Threads**: join the matching dots without crossing and fill the whole board, on random boards from 5x5 to 9x9.
+- **Four in a Row**: line up four before the computer does, in three levels.
 
 ## Features
 
@@ -54,6 +56,8 @@ In every game: R restarts (after asking), Esc goes back to the menu.
 | Mahjong | Click two free matching tiles; H hint, S shuffle, Z undo, 1/2 layout |
 | Pairs | Click two cards; 1/2/3 size |
 | Mines | Click to open, right-click to flag, click a number to open around it; 1/2/3 level |
+| Threads | Drag from a dot to its pair; Z undo, C clear, 1-5 size (5x5 to 9x9) |
+| Four in a Row | Click a column, or Left/Right and Space; 1/2/3 level, T who starts |
 
 ## Download
 

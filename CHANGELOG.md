@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- Two new games:
+  - **Threads**: join each pair of same-coloured dots with a thread without crossing, and cover the whole board. Boards from 5x5 to 9x9 are made at random and always have a solution. Undo and clear.
+  - **Four in a Row**: against the computer, in three levels (easy, normal, hard). Choose who starts; your wins and losses are counted while the window is open.
+
 ## 0.7.0
 
 Everything from the 0.7.0 betas, plus:

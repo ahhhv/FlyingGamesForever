@@ -154,6 +154,30 @@ if locale == "esES" or locale == "esMX" then
 	L["P: pause"] = "P: pausa"
 	L["Space, Up or click: flap   P: pause"] = "Espacio, Arriba o clic: aletear   P: pausa"
 
+
+	-- Threads
+	L["Threads"] = "Hilos"
+	L["Join the matching dots and fill the whole board."] = "Une los puntos del mismo color y llena todo el tablero."
+	L["Drag from a dot to its pair   Z: undo   C: clear   1-5: size"] = "Arrastra de un punto a su pareja   Z: deshacer   C: borrar   1-5: tamaño"
+	L["Filled"] = "Lleno"
+	L["Board complete!"] = "¡Tablero completo!"
+	L["In %d seconds   R: new board"] = "En %d segundos   R: tablero nuevo"
+
+	-- Four in a Row
+	L["Four in a Row"] = "Cuatro en raya"
+	L["Line up four discs before the computer does."] = "Pon cuatro fichas en línea antes que el ordenador."
+	L["Click a column or Left/Right and Space   1/2/3: level   T: who starts"] = "Clic en una columna o Izq./Der. y Espacio   1/2/3: nivel   T: quién empieza"
+	L["You win!"] = "¡Has ganado!"
+	L["The computer wins"] = "Gana el ordenador"
+	L["A draw"] = "Empate"
+	L["Space or click: play again"] = "Espacio o clic: otra partida"
+	L["Your turn"] = "Tu turno"
+	L["Thinking..."] = "Pensando..."
+	L["You"] = "Tú"
+	L["CPU"] = "IA"
+	L["You start"] = "Empiezas tú"
+	L["CPU starts"] = "Empieza la IA"
+
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"
 	L["When a flight path starts, a window asks whether you want to play."] = "Al empezar un vuelo, una ventana te pregunta si quieres jugar."
