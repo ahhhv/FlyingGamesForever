@@ -1,11 +1,11 @@
 # Changelog
 
-## 0.9.0-beta1
+## 0.9.0
 
-- New game, **Stampede** (beta): a kodo runs through the Barrens down three lanes, seen from behind in an arcade "road into the distance" view.
-  - Change lane to dodge wagons and rock spires, jump logs and rocks, slide under the Horde gates.
-  - Coins in lines and arcs, and four power-ups: magnet, shield (takes one hit), double points and a boost that runs through everything.
-  - It gets faster the further you go. Your best score and all the coins you've collected are saved.
+- New game, **Raptor**: an endless runner in black-and-white pixel art, like the little dinosaur browsers show when there's no connection.
+  - Jump the cacti and rocks (hold the key to jump higher), duck or drop faster with Down.
+  - Coins in lines and arcs, worth extra points. It keeps getting faster, and your best score is saved.
+- Stampede, the kodo runner from 0.9.0-beta1, is gone: Raptor takes its place.
 
 ## 0.8.1
 

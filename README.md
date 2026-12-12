@@ -24,7 +24,7 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **Mines**: the classic minesweeper, in three sizes.
 - **Threads**: join the matching dots without crossing and fill the whole board, on random boards from 5x5 to 9x9.
 - **Four in a Row**: line up four before the computer does, in three levels.
-- **Stampede** (beta): run with a kodo down three lanes through the Barrens, jumping, sliding and dodging, with coins, power-ups and your best score saved.
+- **Raptor**: the endless runner in black-and-white pixel art, like the browser's offline dinosaur: jump cacti and rocks, pick up coins, beat your best score.
 
 ## Features
 
@@ -59,7 +59,7 @@ In every game: R restarts (after asking), Esc goes back to the menu.
 | Mines | Click to open, right-click to flag, click a number to open around it; 1/2/3 level |
 | Threads | Drag from a dot to its pair; Z undo, C clear, 1-5 size (5x5 to 9x9) |
 | Four in a Row | Click a column, or Left/Right and Space; 1/2/3 level, T who starts |
-| Stampede | Left/Right change lane, Up or Space jump, Down slide |
+| Raptor | Space or Up jump (hold for higher), Down duck / drop faster |
 
 ## Download
 

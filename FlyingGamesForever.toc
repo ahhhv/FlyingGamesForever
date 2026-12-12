@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Seventeen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, snake, brick breaker, gem swap, bubble shooter, 2048, a murloc crossing, crate pushing, balloon popping, solitaire, mahjong, pairs, minesweeper, coloured threads, four in a row and a kodo stampede.
-## Notes-esES: Diecisiete minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya y una estampida de kodos.
-## Notes-esMX: Diecisiete minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya y una estampida de kodos.
+## Notes: Seventeen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, snake, brick breaker, gem swap, bubble shooter, 2048, a murloc crossing, crate pushing, balloon popping, solitaire, mahjong, pairs, minesweeper, coloured threads, four in a row and a running raptor.
+## Notes-esES: Diecisiete minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya y un raptor corredor.
+## Notes-esMX: Diecisiete minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya y un raptor corredor.
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -35,6 +35,6 @@ Mines.lua
 Klondike.lua
 Threads.lua
 Four.lua
-Stampede.lua
+Raptor.lua
 Minimap.lua
 Options.lua

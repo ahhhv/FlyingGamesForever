@@ -180,16 +180,12 @@ if locale == "esES" or locale == "esMX" then
 	L["CPU starts"] = "Empieza la IA"
 
 
-	-- Stampede
-	L["Stampede"] = "Estampida"
-	L["Run with a kodo through the Barrens: dodge, jump and slide."] = "Corre con un kodo por los Baldíos: esquiva, salta y deslízate."
-	L["Left/Right: change lane   Up or Space: jump   Down: slide"] = "Izq./Der.: cambiar de carril   Arriba o Espacio: saltar   Abajo: deslizarte"
-	L["Coins"] = "Monedas"
-	L["Best"] = "Récord"
-	L["Space: run   Best: %d"] = "Espacio: correr   Récord: %d"
+	-- Raptor
+	L["Jump the cacti and rocks for as long as you can."] = "Salta los cactus y las rocas todo lo que puedas."
+	L["Space or Up: jump (hold: higher)   Down: duck / drop"] = "Espacio o Arriba: saltar (mantén: más alto)   Abajo: agacharse / caer"
+	L["G A M E   O V E R"] = "FIN DE LA PARTIDA"
 	L["New record!"] = "¡Nuevo récord!"
-	L["Crash!"] = "¡Choque!"
-	L["%d points, %d coins   Space: run again"] = "%d puntos, %d monedas   Espacio: otra vez"
+	L["Press Space to run"] = "Pulsa Espacio para correr"
 
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"

@@ -72,6 +72,7 @@ ev:SetScript("OnEvent", function(_, event, arg1)
 		FlyingGamesForeverDB = FlyingGamesForeverDB or {}
 		FlyingGamesForeverDB.opts = FlyingGamesForeverDB.opts or {}
 		FlyingGamesForeverDB.fish = nil -- the old fishing game's book (removed in 0.6.0)
+		FlyingGamesForeverDB.stampede = nil -- Stampede (0.9.0-beta1 only) was replaced by Raptor
 		if ns.SetUpOptions then ns.SetUpOptions() end
 		if ns.SetUpMinimapButton then ns.SetUpMinimapButton() end
 	elseif event == "PLAYER_REGEN_DISABLED" then
