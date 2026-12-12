@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-beta1
+
+- New game, **Stampede** (beta): a kodo runs through the Barrens down three lanes, seen from behind in an arcade "road into the distance" view.
+  - Change lane to dodge wagons and rock spires, jump logs and rocks, slide under the Horde gates.
+  - Coins in lines and arcs, and four power-ups: magnet, shield (takes one hit), double points and a boost that runs through everything.
+  - It gets faster the further you go. Your best score and all the coins you've collected are saved.
+
 ## 0.8.1
 
 - Threads: when every colour is joined but some cells are still empty, a note says so and the empty cells blink for a few seconds, so it's clear what's missing to finish the board.

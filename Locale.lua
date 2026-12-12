@@ -179,6 +179,18 @@ if locale == "esES" or locale == "esMX" then
 	L["You start"] = "Empiezas tú"
 	L["CPU starts"] = "Empieza la IA"
 
+
+	-- Stampede
+	L["Stampede"] = "Estampida"
+	L["Run with a kodo through the Barrens: dodge, jump and slide."] = "Corre con un kodo por los Baldíos: esquiva, salta y deslízate."
+	L["Left/Right: change lane   Up or Space: jump   Down: slide"] = "Izq./Der.: cambiar de carril   Arriba o Espacio: saltar   Abajo: deslizarte"
+	L["Coins"] = "Monedas"
+	L["Best"] = "Récord"
+	L["Space: run   Best: %d"] = "Espacio: correr   Récord: %d"
+	L["New record!"] = "¡Nuevo récord!"
+	L["Crash!"] = "¡Choque!"
+	L["%d points, %d coins   Space: run again"] = "%d puntos, %d monedas   Espacio: otra vez"
+
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"
 	L["When a flight path starts, a window asks whether you want to play."] = "Al empezar un vuelo, una ventana te pregunta si quieres jugar."
