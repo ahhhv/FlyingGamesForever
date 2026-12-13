@@ -190,6 +190,18 @@ if locale == "esES" or locale == "esMX" then
 	L["Press Space to run"] = "Pulsa Espacio para correr"
 
 
+
+	-- Asteroids
+	L["Asteroids"] = "Asteroides"
+	L["Steer a gnomish rocket through the Nether and blast the void rocks."] = "Pilota un cohete gnomo por el Vacío Abisal y revienta las rocas del vacío."
+	L["Left/Right: turn   Up: thrust   Space: shoot"] = "Izq./Der.: girar   Arriba: acelerar   Espacio: disparar"
+	L["Space: start"] = "Espacio: empezar"
+	L["%d points   Space: play again"] = "%d puntos   Espacio: otra partida"
+	L["Lives %d   Wave %d"] = "Vidas %d   Oleada %d"
+	L["Triple %d"] = "Triple %d"
+	L["Rapid %d"] = "Rápido %d"
+	L["Shield %d"] = "Escudo %d"
+
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"
 	L["When a flight path starts, a window asks whether you want to play."] = "Al empezar un vuelo, una ventana te pregunta si quieres jugar."

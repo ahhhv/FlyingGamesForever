@@ -2,6 +2,10 @@
 
 ## 0.10.0
 
+- New game, **Asteroids**: a gnomish rocket in the Twisting Nether among void rocks, in glowing vector lines like the 1979 arcade.
+  - Left/Right turn, Up thrusts, Space shoots; everything wraps round the edges. Big rocks split in two, then in two again.
+  - Waves get bigger and faster. A goblin saucer turns up now and then and shoots at you (the small one aims).
+  - Some rocks leave power-ups: triple shot, rapid fire and a shield that takes one hit. Extra life every 10,000 points.
 - Raptor:
   - Now in colour: the Barrens at sunset, with mesas, acacias, green cacti, red rocks and gold coins.
   - Choose who runs: raptor, kodo or murloc (buttons on the start screen, or 1/2/3). They only look different, so records compare fairly.
