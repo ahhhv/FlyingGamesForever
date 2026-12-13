@@ -187,6 +187,22 @@ if locale == "esES" or locale == "esMX" then
 	L["New record!"] = "¡Nuevo récord!"
 	L["Press Space to run"] = "Pulsa Espacio para correr"
 
+
+	-- Pinball
+	L["A pinball table in Stormwind: flippers, bumpers and targets."] = "Una mesa de pinball en Ventormenta: flippers, rebotadores y dianas."
+	L["Left/Right or A/D: flippers   Hold Space or Down: launch the ball"] = "Izq./Der. o A/D: flippers   Mantén Espacio o Abajo: lanzar la bola"
+	L["Ball %d/%d"] = "Bola %d/%d"
+	L["Bonus %d x%d"] = "Bonus %d x%d"
+	L["Best"] = "Récord"
+	L["Space: start"] = "Espacio: empezar"
+	L["%d points   Space: play again"] = "%d puntos   Espacio: otra partida"
+	L["Targets complete!"] = "¡Dianas completas!"
+	L["Ball saved!"] = "¡Bola salvada!"
+	L["Ball save"] = "Salva-bola"
+	L["Bonus: %d"] = "Bonus: %d"
+	L["Bonus x%d!"] = "¡Bonus x%d!"
+	L["Stormwind Keep!"] = "¡Castillo de Ventormenta!"
+
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"
 	L["When a flight path starts, a window asks whether you want to play."] = "Al empezar un vuelo, una ventana te pregunta si quieres jugar."

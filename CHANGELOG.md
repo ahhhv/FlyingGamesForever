@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-beta1
+
+- New game, **Pinball** (beta): a pinball table themed on Stormwind.
+  - Flippers on Left/Right (or A/D); hold Space or Down to pull the plunger and let go to launch.
+  - Three pop bumpers, two slingshots, three top lanes (light them all to raise the bonus multiplier, up to x5; the flippers move the lit lanes along), a bank of four drop targets and the Stormwind Keep kick-out hole.
+  - Three balls, a ball save for the first seconds of each ball, end-of-ball bonus and your best score saved.
+
 ## 0.9.0
 
 - New game, **Raptor**: an endless runner in black-and-white pixel art, like the little dinosaur browsers show when there's no connection.
