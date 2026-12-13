@@ -6,7 +6,7 @@ Flight paths are long. Now they're fun.
 
 When you take a flight path in WoW: Forever, a small arcade window asks if you fancy a game. Pick one and play until you land: the window closes on its own when the flight ends. You can also play at any time from the minimap button.
 
-## Eighteen retro games
+## Seventeen retro games
 
 - **Blocks**: fit the falling pieces and clear lines. Next-piece preview, ghost piece and levels.
 - **Flap**: keep the gryphon flying between the towers, which narrow, speed up and start moving as you go.
@@ -24,8 +24,7 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **Mines**: the classic minesweeper, in three sizes.
 - **Threads**: join the matching dots without crossing and fill the whole board, on random boards from 5x5 to 9x9.
 - **Four in a Row**: line up four before the computer does, in three levels.
-- **Raptor**: the endless runner in black-and-white pixel art, like the browser's offline dinosaur: jump cacti and rocks, pick up coins, beat your best score.
-- **Pinball** (beta): a Stormwind table with flippers, pop bumpers, slingshots, top lanes, drop targets and a kick-out hole.
+- **Raptor**: an endless runner like the browser's offline dinosaur, through the Barrens at sunset, as a raptor, a kodo or a murloc: jump cacti and rocks, pick up coins, beat your best score.
 
 ## Features
 
@@ -60,8 +59,7 @@ In every game: R restarts (after asking), Esc goes back to the menu.
 | Mines | Click to open, right-click to flag, click a number to open around it; 1/2/3 level |
 | Threads | Drag from a dot to its pair; Z undo, C clear, 1-5 size (5x5 to 9x9) |
 | Four in a Row | Click a column, or Left/Right and Space; 1/2/3 level, T who starts |
-| Raptor | Space or Up jump (hold for higher), Down duck / drop faster |
-| Pinball | Left/Right or A/D flippers; hold Space or Down to charge the plunger, release to launch |
+| Raptor | Space or Up jump, Down duck / drop faster; 1/2/3 or Left/Right on the start screen: runner |
 
 ## Download
 

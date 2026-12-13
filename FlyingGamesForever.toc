@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Eighteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, snake, brick breaker, gem swap, bubble shooter, 2048, a murloc crossing, crate pushing, balloon popping, solitaire, mahjong, pairs, minesweeper, coloured threads, four in a row a running raptor and pinball.
-## Notes-esES: Dieciocho minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya un raptor corredor y pinball.
-## Notes-esMX: Dieciocho minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya un raptor corredor y pinball.
+## Notes: Seventeen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, snake, brick breaker, gem swap, bubble shooter, 2048, a murloc crossing, crate pushing, balloon popping, solitaire, mahjong, pairs, minesweeper, coloured threads, four in a row and a runner (raptor, kodo or murloc).
+## Notes-esES: Diecisiete minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya y un corredor (raptor, kodo o múrloc).
+## Notes-esMX: Diecisiete minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya y un corredor (raptor, kodo o múrloc).
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -36,6 +36,5 @@ Klondike.lua
 Threads.lua
 Four.lua
 Raptor.lua
-Pinball.lua
 Minimap.lua
 Options.lua

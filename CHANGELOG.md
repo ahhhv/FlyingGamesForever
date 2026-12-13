@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0
+
+- Raptor:
+  - Now in colour: the Barrens at sunset, with mesas, acacias, green cacti, red rocks and gold coins.
+  - Choose who runs: raptor, kodo or murloc (buttons on the start screen, or 1/2/3). They only look different, so records compare fairly.
+  - Every jump is the same height, however long you hold the key.
+- Pinball (0.10.0-beta1) is gone.
+
 ## 0.10.0-beta1
 
 - New game, **Pinball** (beta): a pinball table themed on Stormwind.

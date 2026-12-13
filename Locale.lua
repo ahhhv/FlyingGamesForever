@@ -182,26 +182,13 @@ if locale == "esES" or locale == "esMX" then
 
 	-- Raptor
 	L["Jump the cacti and rocks for as long as you can."] = "Salta los cactus y las rocas todo lo que puedas."
-	L["Space or Up: jump (hold: higher)   Down: duck / drop"] = "Espacio o Arriba: saltar (mantén: más alto)   Abajo: agacharse / caer"
-	L["G A M E   O V E R"] = "FIN DE LA PARTIDA"
+	L["Space or Up: jump   Down: duck / drop   1/2/3: runner"] = "Espacio o Arriba: saltar   Abajo: agacharse / caer   1/2/3: corredor"
+	L["Kodo"] = "Kodo"
+	L["Murloc"] = "Múrloc"
+	L["Game over!"] = "¡Fin de la partida!"
 	L["New record!"] = "¡Nuevo récord!"
 	L["Press Space to run"] = "Pulsa Espacio para correr"
 
-
-	-- Pinball
-	L["A pinball table in Stormwind: flippers, bumpers and targets."] = "Una mesa de pinball en Ventormenta: flippers, rebotadores y dianas."
-	L["Left/Right or A/D: flippers   Hold Space or Down: launch the ball"] = "Izq./Der. o A/D: flippers   Mantén Espacio o Abajo: lanzar la bola"
-	L["Ball %d/%d"] = "Bola %d/%d"
-	L["Bonus %d x%d"] = "Bonus %d x%d"
-	L["Best"] = "Récord"
-	L["Space: start"] = "Espacio: empezar"
-	L["%d points   Space: play again"] = "%d puntos   Espacio: otra partida"
-	L["Targets complete!"] = "¡Dianas completas!"
-	L["Ball saved!"] = "¡Bola salvada!"
-	L["Ball save"] = "Salva-bola"
-	L["Bonus: %d"] = "Bonus: %d"
-	L["Bonus x%d!"] = "¡Bonus x%d!"
-	L["Stormwind Keep!"] = "¡Castillo de Ventormenta!"
 
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"
