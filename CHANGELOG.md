@@ -1,11 +1,9 @@
 # Changelog
 
-## 0.11.0-beta1
+## 0.11.0
 
-- Two new games against the computer, each in three levels (beta):
-  - **Chess**: full rules (castling, en passant, check, mate, stalemate, fifty moves, threefold repetition, not enough material); pawns always promote to a queen. Play white or black; the board turns round when you're black.
-  - **Go** on a 9x9 board: captures, ko, passing, area scoring with 6.5 komi. At the end the computer works out the dead stones (shown faded) and the territory.
-  - A game in progress is saved and picked up next time you open it.
+- New game, **Chess** against the computer, in three levels: full rules (castling, en passant, check, mate, stalemate, fifty moves, threefold repetition, not enough material); pawns always promote to a queen. Play white or black; the board turns round when you're black. A game in progress is saved and picked up next time.
+- Go (only in 0.11.0-beta1) is gone.
 
 ## 0.10.0
 

@@ -6,7 +6,7 @@ Flight paths are long. Now they're fun.
 
 When you take a flight path in WoW: Forever, a small arcade window asks if you fancy a game. Pick one and play until you land: the window closes on its own when the flight ends. You can also play at any time from the minimap button.
 
-## Twenty retro games
+## Nineteen retro games
 
 - **Blocks**: fit the falling pieces and clear lines. Next-piece preview, ghost piece and levels.
 - **Flap**: keep the gryphon flying between the towers, which narrow, speed up and start moving as you go.
@@ -26,7 +26,7 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **Four in a Row**: line up four before the computer does, in three levels.
 - **Raptor**: an endless runner like the browser's offline dinosaur, through the Barrens at sunset, as a raptor, a kodo or a murloc: jump cacti and rocks, pick up coins, beat your best score.
 - **Asteroids**: a gnomish rocket among void rocks in glowing vector lines, with a goblin saucer and power-ups.
-- **Chess** (beta) and **Go** 9x9 (beta) against the computer, three levels each; games in progress are saved.
+- **Chess** against the computer, in three levels; a game in progress is saved.
 
 ## Features
 
@@ -64,7 +64,6 @@ In every game: R restarts (after asking), Esc goes back to the menu.
 | Raptor | Space or Up jump, Down duck / drop faster; 1/2/3 or Left/Right on the start screen: runner |
 | Asteroids | Left/Right turn, Up thrust, Space shoot |
 | Chess | Click a piece, then its square; 1/2/3 level |
-| Go | Click a point; P pass; 1/2/3 level |
 
 ## Download
 

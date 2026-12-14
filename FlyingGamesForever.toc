@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Twenty retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, snake, brick breaker, gem swap, bubble shooter, 2048, a murloc crossing, crate pushing, balloon popping, solitaire, mahjong, pairs, minesweeper, coloured threads, four in a row a runner (raptor, kodo or murloc) asteroids, chess and go.
-## Notes-esES: Veinte minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya un corredor (raptor, kodo o múrloc) asteroides, ajedrez y go.
-## Notes-esMX: Veinte minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya un corredor (raptor, kodo o múrloc) asteroides, ajedrez y go.
+## Notes: Nineteen retro mini-games for flight paths, or any time from the minimap button: falling blocks, a flappy gryphon, snake, brick breaker, gem swap, bubble shooter, 2048, a murloc crossing, crate pushing, balloon popping, solitaire, mahjong, pairs, minesweeper, coloured threads, four in a row a runner (raptor, kodo or murloc) asteroids and chess.
+## Notes-esES: Diecinueve minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya un corredor (raptor, kodo o múrloc) asteroides y ajedrez.
+## Notes-esMX: Diecinueve minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques, un grifo aleteador, serpiente, rompeladrillos, gemas, burbujas, 2048, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, buscaminas, hilos, cuatro en raya un corredor (raptor, kodo o múrloc) asteroides y ajedrez.
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -38,6 +38,5 @@ Four.lua
 Raptor.lua
 Asteroids.lua
 Chess.lua
-Go.lua
 Minimap.lua
 Options.lua

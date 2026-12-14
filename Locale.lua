@@ -218,16 +218,6 @@ if locale == "esES" or locale == "esMX" then
 	L["Threefold repetition: draw"] = "Triple repetición: tablas"
 	L["Not enough material: draw"] = "Material insuficiente: tablas"
 
-	-- Go
-	L["Go"] = "Go"
-	L["Go on a 9x9 board against the computer."] = "Go en un tablero de 9x9 contra el ordenador."
-	L["Click a point to place a stone   P: pass   1/2/3: level"] = "Clic en un punto para poner piedra   P: pasar   1/2/3: nivel"
-	L["Pass"] = "Pasar"
-	L["The computer passes"] = "El ordenador pasa"
-	L["Black %d   White %d (+%s)"] = "Negras %d   Blancas %d (+%s)"
-	L["Captures: you %d, CPU %d"] = "Capturas: tú %d, IA %d"
-	L["You win by %s"] = "Ganas por %s"
-	L["The computer wins by %s"] = "Gana el ordenador por %s"
 
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"
