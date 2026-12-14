@@ -202,6 +202,33 @@ if locale == "esES" or locale == "esMX" then
 	L["Rapid %d"] = "Rápido %d"
 	L["Shield %d"] = "Escudo %d"
 
+
+	-- Chess
+	L["Chess"] = "Ajedrez"
+	L["Chess against the computer, in three levels."] = "Ajedrez contra el ordenador, en tres niveles."
+	L["Click a piece, then where it goes   1/2/3: level"] = "Clic en una pieza y luego en su destino   1/2/3: nivel"
+	L["Your move"] = "Te toca"
+	L["Check! Your move"] = "¡Jaque! Te toca"
+	L["You: white"] = "Juegas: blancas"
+	L["You: black"] = "Juegas: negras"
+	L["Checkmate: you win!"] = "¡Jaque mate! Has ganado"
+	L["Checkmate: you lose"] = "Jaque mate: has perdido"
+	L["Stalemate: draw"] = "Rey ahogado: tablas"
+	L["Fifty-move rule: draw"] = "Regla de los 50 movimientos: tablas"
+	L["Threefold repetition: draw"] = "Triple repetición: tablas"
+	L["Not enough material: draw"] = "Material insuficiente: tablas"
+
+	-- Go
+	L["Go"] = "Go"
+	L["Go on a 9x9 board against the computer."] = "Go en un tablero de 9x9 contra el ordenador."
+	L["Click a point to place a stone   P: pass   1/2/3: level"] = "Clic en un punto para poner piedra   P: pasar   1/2/3: nivel"
+	L["Pass"] = "Pasar"
+	L["The computer passes"] = "El ordenador pasa"
+	L["Black %d   White %d (+%s)"] = "Negras %d   Blancas %d (+%s)"
+	L["Captures: you %d, CPU %d"] = "Capturas: tú %d, IA %d"
+	L["You win by %s"] = "Ganas por %s"
+	L["The computer wins by %s"] = "Gana el ordenador por %s"
+
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"
 	L["When a flight path starts, a window asks whether you want to play."] = "Al empezar un vuelo, una ventana te pregunta si quieres jugar."

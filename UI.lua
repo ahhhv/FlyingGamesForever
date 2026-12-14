@@ -325,6 +325,8 @@ local function Build()
 	local colors = { ns.C.cyan, ns.C.amber, ns.C.pink }
 	local NCOL, BW, BH, GAPX, GAPY, TOPY = 3, 118, 32, 7, 8, -62
 	local rows = math.ceil(#ns.gameOrder / NCOL)
+	-- more than six rows: slimmer buttons so the menu still fits
+	if rows > 6 then BH, GAPY = 28, 6 end
 	for i, id in ipairs(ns.gameOrder) do
 		local g = ns.games[id]
 		local col = colors[(i - 1) % #colors + 1]

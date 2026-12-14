@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0-beta1
+
+- Two new games against the computer, each in three levels (beta):
+  - **Chess**: full rules (castling, en passant, check, mate, stalemate, fifty moves, threefold repetition, not enough material); pawns always promote to a queen. Play white or black; the board turns round when you're black.
+  - **Go** on a 9x9 board: captures, ko, passing, area scoring with 6.5 komi. At the end the computer works out the dead stones (shown faded) and the territory.
+  - A game in progress is saved and picked up next time you open it.
+
 ## 0.10.0
 
 - New game, **Asteroids**: a gnomish rocket in the Twisting Nether among void rocks, in glowing vector lines like the 1979 arcade.
