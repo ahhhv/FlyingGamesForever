@@ -12,14 +12,15 @@ local L = ns.L
 local COLS, ROWS, CELL = 10, 20, 16
 local BOARD_X, BOARD_Y = 36, -20
 
+-- carved stone blocks, tinted: frost, sandstone, amethyst, moss, red clay, slate, ochre
 local COLORS = {
-	{ 0.20, 0.90, 0.95 }, -- I
-	{ 1.00, 0.85, 0.20 }, -- O
-	{ 0.75, 0.35, 1.00 }, -- T
-	{ 0.30, 0.95, 0.40 }, -- S
-	{ 1.00, 0.30, 0.35 }, -- Z
-	{ 0.30, 0.50, 1.00 }, -- J
-	{ 1.00, 0.60, 0.15 }, -- L
+	{ 0.55, 0.85, 0.95 }, -- I
+	{ 1.00, 0.85, 0.45 }, -- O
+	{ 0.78, 0.55, 1.00 }, -- T
+	{ 0.55, 0.90, 0.50 }, -- S
+	{ 1.00, 0.50, 0.45 }, -- Z
+	{ 0.50, 0.65, 1.00 }, -- J
+	{ 1.00, 0.65, 0.35 }, -- L
 }
 local EMPTY = { 0.10, 0.10, 0.16 }
 
@@ -170,7 +171,13 @@ local function GhostY()
 end
 
 local function SetCell(t, col, a)
-	t:SetColorTexture(col[1], col[2], col[3], a or 1)
+	if col == EMPTY then
+		ns.PuzzleSprite(t, "wall")
+		t:SetVertexColor(1, 1, 1, 1)
+	else
+		ns.PuzzleSprite(t, "stone")
+		t:SetVertexColor(col[1], col[2], col[3], a or 1)
+	end
 end
 
 local function Render()

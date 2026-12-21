@@ -32,7 +32,7 @@ local COLORS = {
 	{ 1.00, 0.55, 0.15 },
 }
 
-local G = { name = "Bubbles", desc = "Aim, shoot and pop three of a colour.",
+local G = { name = "Bubbles", desc = "Aim, shoot and pop three elemental orbs alike.",
 	help = "Left/Right or mouse: aim   Space, Up or click: shoot   P: pause" }
 
 local frame, canvas, cellTex, shotTex, nextTex, guide, fallTex, ceilingTex, deathLine
@@ -239,9 +239,12 @@ local function MoveShot(dt)
 	end
 end
 
+-- elemental orbs, in the same order as the colours
+local ORBS = { "orb_fire", "orb_frost", "orb_holy", "orb_nature", "orb_arcane", "orb_shadow" }
+
 local function Tint(t, k, a)
-	local col = COLORS[k]
-	t:SetVertexColor(col[1], col[2], col[3], a or 1)
+	ns.PuzzleSprite(t, ORBS[k])
+	t:SetVertexColor(1, 1, 1, a or 1)
 end
 
 local function Render()
@@ -309,7 +312,7 @@ function G.Create(area)
 
 	local function Bubble(layer)
 		local t = ns.Disc(canvas, D - 2, ns.C.white, "ARTWORK", layer or 0)
-		t.shine = ns.Rect(canvas, { 1, 1, 1, 0.55 }, "ARTWORK", (layer or 0) + 1)
+		t.shine = ns.Rect(canvas, { 1, 1, 1, 0 }, "ARTWORK", (layer or 0) + 1)   -- the orbs have their own shine
 		t.shine:SetSize(5, 5)
 		t.shine:SetPoint("CENTER", t, "CENTER", -5, 5)
 		return t

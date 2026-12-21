@@ -8,26 +8,26 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 
 ## Twenty retro games
 
-- **Blocks**: fit the falling pieces and clear lines. Next-piece preview, ghost piece and levels.
+- **Blocks**: fit the falling carved stone blocks and clear lines. Next-piece preview, ghost piece and levels.
 - **Flap**: keep the gryphon flying between the towers, which narrow, speed up and start moving as you go.
-- **Snake**: eat, grow, and don't hit the walls or yourself. Faster with every bite.
-- **Bricks**: break the wall across six levels, with tough and metal bricks and capsules: long paddle, multi-ball, slow ball and extra life.
-- **Gems**: swap neighbouring gems to line up three or more. Chains score more, there's no timer, and a hint button helps when you're stuck.
-- **Bubbles**: aim, shoot and pop three of a colour before the ceiling comes down.
-- **2048**: slide and merge the tiles all the way up to 2048.
-- **Murloc**: hop a murloc across the road and the river to fill the five pools before time runs out.
-- **Crates**: push every crate onto a goal, across 155 levels. Solved levels are remembered, and you can pick any level you've unlocked.
+- **Wyrm**: a black dragon whelp grows as it eats, through Elwynn, Duskwood, the Barrens, Winterspring and the Burning Steppes, with obstacles, portals, special treats and a red whelp that competes for the food. Three difficulties (on Easy you go through the edges); best score saved.
+- **Bricks**: break through five dungeons (Deadmines to Molten Core), two levels each and then the boss: VanCleef, Arugal, Herod, Thaurissan and Ragnaros. Iron bricks, powder kegs and cursed bricks; capsules are spells (Fireball, Frost Nova, Blessing of Protection, Arcane Missiles…).
+- **Gems**: swap neighbouring rubies, sapphires, emeralds and more to line up three or more. Chains score more, there's no timer, and a hint button helps when you're stuck.
+- **Bubbles**: aim, shoot and pop three elemental orbs alike (fire, frost, nature, arcane, shadow, holy) before the ceiling comes down.
+- **2048**: merge copper into silver, gold and gear of rising quality, all the way to a legendary.
+- **Murloc**: hop a murloc across the road and the river to fill the five pools, through Elwynn, the Barrens, the Burning Steppes and Winterspring, rescuing baby murlocs on the way.
+- **Crates**: push every goblin crate onto its mark in a Booty Bay warehouse, across 155 levels. Solved levels are remembered, and you can pick any level you've unlocked.
 - **Balloons**: pop the bouncing balloons with your harpoon, across 15 levels with power-ups.
 - **Solitaire**: Klondike, drawing one or three, with undo and auto-finish.
 - **Mahjong**: clear a pyramid of 72 or 144 game-icon tiles in pairs.
 - **Pairs**: find the matching game icons, in three sizes.
-- **Mines**: the classic minesweeper, in three sizes.
-- **Threads**: join the matching dots without crossing and fill the whole board, on random boards from 5x5 to 9x9.
+- **Minefield**: clear a gnomish minefield without setting one off, in three sizes.
+- **Ley Lines**: connect each pair of arcane crystals without crossing and charge the whole board, on random boards from 5x5 to 9x9.
 - **Four in a Row**: line up four before the computer does, in three levels.
-- **Raptor**: an endless runner like the browser's offline dinosaur, through the Barrens at sunset, as a raptor, a kodo or a murloc: jump cacti and rocks, pick up coins, beat your best score.
+- **Raptor**: an endless runner like the browser's offline dinosaur, through the Barrens at sunset, as a raptor, a kodo or a murloc: jump cacti and rocks, duck under bats, pick up coins, beat your best score.
 - **Asteroids**: a gnomish rocket among void rocks in glowing vector lines, with a goblin saucer and power-ups.
 - **Chess** against the computer, in three levels; a game in progress is saved.
-- **Invaders** (beta): the Scourge against Stormwind's wall, with diving undead, bosses, power-ups and three difficulties.
+- **Invaders**: the Scourge against Stormwind's wall, with diving undead, bosses, power-ups and three difficulties.
 
 ## Features
 
@@ -48,8 +48,8 @@ In every game: R restarts (after asking), Esc goes back to the menu.
 |---|---|
 | Blocks | Left/Right move, Up rotate, Down drop faster, Space drop, P pause |
 | Flap | Space, Up or click to flap |
-| Snake | Arrows or WASD |
-| Bricks | Left/Right, A/D or the mouse; Space launches |
+| Wyrm | Arrows or WASD; 1/2/3 on the title screen: difficulty |
+| Bricks | Left/Right, A/D or the mouse; Space launches, and shoots with Arcane Missiles |
 | Gems | Click two neighbouring gems; H for a hint |
 | Bubbles | Left/Right or the mouse to aim; Space, Up or click to shoot |
 | 2048 | Arrows or WASD |
@@ -59,11 +59,11 @@ In every game: R restarts (after asking), Esc goes back to the menu.
 | Solitaire | Click a card and then where it goes; right-click or double-click sends it to its foundation; Z undo, D draw 1/3 |
 | Mahjong | Click two free matching tiles; H hint, S shuffle, Z undo, 1/2 layout |
 | Pairs | Click two cards; 1/2/3 size |
-| Mines | Click to open, right-click to flag, click a number to open around it; 1/2/3 level |
-| Threads | Drag from a dot to its pair; Z undo, C clear, 1-5 size (5x5 to 9x9) |
+| Minefield | Click to open, right-click to flag, click a number to open around it; 1/2/3 level |
+| Ley Lines | Drag from a crystal to its pair; Z undo, C clear, 1-5 size (5x5 to 9x9) |
 | Four in a Row | Click a column, or Left/Right and Space; 1/2/3 level, T who starts |
 | Raptor | Space or Up jump, Down duck / drop faster; 1/2/3 or Left/Right on the start screen: runner |
-| Asteroids | Left/Right turn, Up thrust, Space shoot |
+| Asteroids | Mouse aims, click shoots, right-click or Up thrusts (or Left/Right turn and Space shoots) |
 | Chess | Click a piece, then its square; 1/2/3 level |
 | Invaders | Left/Right move, Space shoot, P pause; 1/2/3 on the title screen: difficulty |
 

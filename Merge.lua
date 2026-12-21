@@ -13,7 +13,7 @@ local SIZE = N * T + (N + 1) * GAP
 local BX, BY = (ns.AREA_W - SIZE) / 2, -30
 local SLIDE_TIME, POP_TIME = 0.09, 0.12
 
-local G = { name = "2048", desc = "Slide and merge the tiles up to 2048.",
+local G = { name = "2048", desc = "Merge copper into silver, gold… all the way to a legendary.",
 	help = "Arrows or WASD: slide" }
 
 -- tile colours by value (log2), then text colour
@@ -24,6 +24,21 @@ local TILE = {
 	[10] = { 0.70, 1.00, 0.35 }, [11] = { 0.35, 1.00, 0.50 },
 }
 local BIG = { 1, 1, 1 }
+
+-- each value is an item: coins first, then gear of rising quality (border colour)
+local ITEM = {
+	[1] = { "Interface\\Icons\\INV_Misc_Coin_05", { 0.72, 0.45, 0.2 } },     -- copper
+	[2] = { "Interface\\Icons\\INV_Misc_Coin_03", { 0.78, 0.78, 0.82 } },    -- silver
+	[3] = { "Interface\\Icons\\INV_Misc_Coin_01", { 1, 0.82, 0.2 } },        -- gold
+	[4] = { "Interface\\Icons\\INV_Misc_Pelt_Wolf_01", { 0.62, 0.62, 0.62 } }, -- poor
+	[5] = { "Interface\\Icons\\INV_Sword_04", { 1, 1, 1 } },                -- common
+	[6] = { "Interface\\Icons\\INV_Shield_06", { 0.12, 1, 0 } },           -- uncommon
+	[7] = { "Interface\\Icons\\INV_Helmet_03", { 0, 0.44, 0.87 } },         -- rare
+	[8] = { "Interface\\Icons\\INV_Chest_Plate06", { 0.64, 0.21, 0.93 } },  -- epic
+	[9] = { "Interface\\Icons\\INV_Sword_39", { 1, 0.5, 0 } },              -- legendary
+	[10] = { "Interface\\Icons\\INV_Hammer_Unique_Sulfuras", { 1, 0.5, 0 } },
+	[11] = { "Interface\\Icons\\INV_Staff_Medivh", { 0.9, 0.8, 0.5 } },     -- artifact
+}
 
 local frame, board, tiles, slots, scoreText, msg, msg2, shade
 local grid, state, score, won, anim, animT, pops
@@ -111,10 +126,28 @@ end
 local function Paint(tile, v)
 	local lg = math.floor(math.log(v) / math.log(2) + 0.5)
 	local col = TILE[lg] or BIG
-	tile.bg:SetColorTexture(col[1], col[2], col[3], 1)
-	tile.text:SetText(v)
-	local size = v >= 1024 and 20 or v >= 128 and 24 or 28
-	tile.text:SetFont(STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", size, "OUTLINE, MONOCHROME")
+	local item = ITEM[lg]
+	if item and item.ok ~= false then
+		-- the item's icon framed in its quality colour, the number small in the corner
+		local q = item[2]
+		tile.bg:SetColorTexture(q[1], q[2], q[3], 1)
+		tile.icon:SetTexture(item[1])
+		tile.icon:Show() tile.inner:Show()
+		tile.text:SetText(v)
+		tile.text:SetTextColor(1, 1, 1)
+		tile.text:ClearAllPoints()
+		tile.text:SetPoint("BOTTOMRIGHT", -5, 5)
+		tile.text:SetFont(STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", 14, "OUTLINE")
+	else
+		tile.icon:Hide() tile.inner:Hide()
+		tile.bg:SetColorTexture(col[1], col[2], col[3], 1)
+		tile.text:SetText(v)
+		tile.text:SetTextColor(0.05, 0.05, 0.1)
+		tile.text:ClearAllPoints()
+		tile.text:SetPoint("CENTER", 1, 0)
+		local size = v >= 1024 and 20 or v >= 128 and 24 or 28
+		tile.text:SetFont(STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", size, "OUTLINE, MONOCHROME")
+	end
 end
 
 local function Render()
@@ -180,6 +213,12 @@ local function Tile(parent)
 	f:SetSize(T, T)
 	f.bg = ns.Rect(f, ns.C.white, "ARTWORK")
 	f.bg:SetAllPoints()
+	f.inner = ns.Rect(f, { 0.06, 0.06, 0.08 }, "ARTWORK", 1)
+	f.inner:SetPoint("TOPLEFT", 3, -3) f.inner:SetPoint("BOTTOMRIGHT", -3, 3)
+	f.icon = f:CreateTexture(nil, "ARTWORK", nil, 2)
+	f.icon:SetPoint("TOPLEFT", 5, -5) f.icon:SetPoint("BOTTOMRIGHT", -5, 5)
+	f.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+	f.icon:Hide() f.inner:Hide()
 	f.text = ns.Text(f, 28, { 0.05, 0.05, 0.10 })
 	f.text:SetShadowOffset(0, 0)
 	f.text:SetPoint("CENTER", 1, 0)
@@ -188,6 +227,10 @@ local function Tile(parent)
 end
 
 function G.Create(area)
+	-- items whose icon this client doesn't have fall back to a plain coloured tile
+	for _, it in pairs(ITEM) do
+		if GetFileIDFromPath and not GetFileIDFromPath(it[1]) then it.ok = false end
+	end
 	frame = CreateFrame("Frame", nil, area)
 	frame:SetAllPoints()
 

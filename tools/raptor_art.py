@@ -167,10 +167,12 @@ ROCK_S = ["..rrrr...", ".rrRrrrrr", "rrRrrrrrr", "rrrrrrrrr"]
 ROCK_L = ["....rrrrr....", "..rrrRrrrrrr.", ".rrRRrrrrrrrr", "rrRrrrrrrrrrr", "rrrrrrrrrrrrr", "rrrrrrrrrrrrr"]
 COIN = ["..yyy..", ".yYYyy.", "yYyyyyy", "yYyyyyy", "yyyyyyy", ".yyyyy.", "..yyy.."]
 CLOUD = ["......wwww......", "....wwwwwwww....", "..wwwwwwwwwwwww.", ".wwwwwwwwwwwwwww", "pppppppppppppppp"]
+BAT1 = ["b..........b", "bb........bb", "bbb.bkkb.bbb", ".bbbbkkbbbb.", "..bb.bb.bb..", "......b....."]
+BAT2 = ["............", "....bkkb....", "..bbbkkbbb..", ".bbbbbbbbbb.", "bb...bb...bb", "b.....b....b"]
 RESTART = ["..#####..", ".#.....#.", "#.......#", "#....####", "#........", "#.......#", ".#.....#.", "..#####.."]
 THING_COL = {"g": (C("3e8a3a"), C("1e4a1e")), "r": (C("a8583a"), C("5a2c1a")), "R": (C("d0805a"), None),
              "y": (C("f0c030"), C("8a6010")), "Y": (C("fff0a0"), None), "w": (C("fff4ec"), None), "p": (C("f0c8c0"), None),
-             "#": (C("ffffff"), None)}
+             "#": (C("ffffff"), None), "b": (C("4a3060"), C("24142e")), "k": (C("ff4040"), None)}
 
 def thing(rows):
     w = max(len(r) for r in rows); h = len(rows)
@@ -198,7 +200,7 @@ for row, (name, p) in enumerate(RUNNERS.items()):
         x += im.width + 1
 x = 0
 for name, rows in (("cactusS", CACTUS_S), ("cactusL", CACTUS_L), ("rockS", ROCK_S), ("rockL", ROCK_L),
-                   ("coin", COIN), ("cloud", CLOUD), ("restart", RESTART)):
+                   ("coin", COIN), ("cloud", CLOUD), ("restart", RESTART), ("bat1", BAT1), ("bat2", BAT2)):
     im = thing(rows)
     atlas.paste(im, (x, 48), im)
     rects[name] = (x, 48, im.width, im.height)

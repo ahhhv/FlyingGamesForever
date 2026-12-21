@@ -32,12 +32,13 @@ local COL = {
 }
 
 local G = { name = "Asteroids", desc = "Steer a gnomish rocket through the Nether and blast the void rocks.",
-	help = "Left/Right: turn   Up: thrust   Space: shoot" }
+	help = "Mouse: aim   Click: shoot   Right-click or Up: thrust   (or Left/Right and Space)" }
+local MOUSE_TURN = 9           -- radians per second when turning towards the mouse
 
 local frame, linePool, lineN, hud, hud2, hud3, msg, msg2, shade, stars
 local ship, bullets, rocks, saucer, enemyShots, powers, sparks
 local score, lives, wave, state, keys, fireT, nextLife, saucerT, waveT, respawnT
-local triple, rapid, shieldT, flameT
+local triple, rapid, shieldT, flameT, mouseAim, lastMX, lastMY
 
 --------------------------------------------------------------------------------
 -- drawing with lines (each drawn twice: a wide faint glow and a thin core)
@@ -251,8 +252,19 @@ local function Step(dt)
 
 	-- the ship
 	if ship then
+		-- the mouse aims while it's being moved over the board; the arrow keys take over again when used
+		local mx, my = ns.Cursor(frame)
+		if mx and lastMX and (math.abs(mx - lastMX) + math.abs(my - lastMY)) > 1 then mouseAim = true end
+		lastMX, lastMY = mx, my
+		if keys.LEFT or keys.RIGHT then mouseAim = false end
 		if keys.LEFT then ship.a = ship.a - TURN * dt end
 		if keys.RIGHT then ship.a = ship.a + TURN * dt end
+		if mouseAim and mx then
+			local want = atan2(my - ship.y, mx - ship.x)
+			local diff = (want - ship.a + math.pi) % (2 * math.pi) - math.pi
+			local turn = MOUSE_TURN * dt
+			if math.abs(diff) <= turn then ship.a = want else ship.a = ship.a + (diff > 0 and turn or -turn) end
+		end
 		if keys.UP then
 			ship.vx = ship.vx + math.cos(ship.a) * THRUST * dt
 			ship.vy = ship.vy + math.sin(ship.a) * THRUST * dt
@@ -535,13 +547,15 @@ function G.Update(dt)
 	Draw()
 end
 
-local MAP = { LEFT = "LEFT", A = "LEFT", RIGHT = "RIGHT", D = "RIGHT", UP = "UP", W = "UP", SPACE = "SPACE" }
+local MAP = { LEFT = "LEFT", A = "LEFT", RIGHT = "RIGHT", D = "RIGHT", UP = "UP", W = "UP", SPACE = "SPACE",
+	CLICK = "SPACE", RCLICK = "UP" }
 
 function G.KeyDown(key)
 	if state ~= "play" then
 		if key == "SPACE" or key == "ENTER" or key == "CLICK" then NewGame() return true end
 		return MAP[key] ~= nil or key == "DOWN" or key == "S"
 	end
+	if key == "CLICK" or key == "RCLICK" then mouseAim = true end
 	local k = MAP[key]
 	if k then
 		keys[k] = true

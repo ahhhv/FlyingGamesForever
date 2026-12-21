@@ -14,7 +14,7 @@ local BX, BY = (ns.AREA_W - N * CELL) / 2, -36
 local KINDS = 7
 local SWAP_SPEED, FALL_SPEED, FLASH_TIME, HINT_TIME = 260, 620, 0.22, 2.5
 
-local G = { name = "Gems", desc = "Line up three or more of a kind.",
+local G = { name = "Gems", desc = "Line up three or more rubies, sapphires, emeralds…",
 	help = "Click two neighbouring gems to swap them   H: hint" }
 
 -- colour per kind; even kinds have a dark centre so they differ in shape too
@@ -27,6 +27,9 @@ local COLORS = {
 	{ 0.75, 0.35, 1.00 },
 	{ 0.92, 0.92, 0.98 },
 }
+
+-- the gems, in the same order as the colours
+local GEM_SPRITES = { "gem_round", "gem_hex", "gem_tri", "gem_square", "gem_diamond", "gem_drop", "gem_star" }
 
 local frame, board, vis, sel, hintA, hintB, scoreText, msg, msg2, shade
 local grid      -- grid[r][c] = { kind, ox, oy } or nil
@@ -206,12 +209,10 @@ local function Render(t)
 			local flash = marked and marked[r * 100 + c]
 			local a = 1
 			if flash then a = 0.35 + 0.65 * math.abs(math.sin(t * 30)) end
-			v.gem:SetColorTexture(col[1], col[2], col[3], a)
-			v.shine:SetColorTexture(math.min(1, col[1] + 0.35), math.min(1, col[2] + 0.35), math.min(1, col[3] + 0.35), a)
+			ns.PuzzleSprite(v.gem, GEM_SPRITES[g.kind])
+			v.gem:SetVertexColor(1, 1, 1, a)
 			v.gem:SetPoint("CENTER", board, "TOPLEFT", x + g.ox + CELL / 2, y - g.oy - CELL / 2)
-			v.core:SetColorTexture(col[1] * 0.35, col[2] * 0.35, col[3] * 0.35, a)
-			v.core:SetShown(g.kind % 2 == 0)
-			v.gem:Show() v.shine:Show()
+			v.gem:Show()
 		else
 			v.gem:Hide() v.shine:Hide() v.core:Hide()
 		end
@@ -298,7 +299,7 @@ function G.Create(area)
 	for r = 1, N do
 		vis[r] = {}
 		for c = 1, N do
-			local gem = ns.Rect(board, ns.C.white, "ARTWORK")
+			local gem = board:CreateTexture(nil, "ARTWORK")
 			gem:SetSize(28, 28)
 			local core = ns.Rect(board, ns.C.white, "ARTWORK", 1)
 			core:SetSize(12, 12)
@@ -306,6 +307,7 @@ function G.Create(area)
 			local shine = ns.Rect(board, ns.C.white, "ARTWORK", 2)
 			shine:SetSize(7, 7)
 			shine:SetPoint("TOPLEFT", gem, "TOPLEFT", 3, -3)
+			core:Hide() shine:Hide()      -- the gem sprites have their own shine and cut
 			vis[r][c] = { gem = gem, shine = shine, core = core }
 
 			-- click target, fixed on the cell

@@ -2,8 +2,11 @@
 -- Copyright (C) 2026 jamiforever
 -- Licensed under the GNU General Public License v3.0 or later (see LICENSE).
 --------------------------------------------------------------------------------
--- Murloc: help a murloc home. Cross the road (kodos, carts, raptors) and the
--- river (logs and turtles, some of which dive) to fill the five pools.
+-- Murloc: help a murloc home. Cross the road and the river to fill the five
+-- pools. Each level is a different zone: Elwynn Forest, the Barrens (kodo
+-- stampedes), the Burning Steppes (a lava river, rocks that sink) and
+-- Winterspring (ice floes that crack). Baby murlocs ride the logs: pick one up
+-- and take it home for a bonus. The quicker you get home, the more points.
 --------------------------------------------------------------------------------
 
 local _, ns = ...
@@ -14,7 +17,7 @@ local W, H = COLS * CELL, ROWS * CELL
 local CX, CY = (ns.AREA_W - W) / 2, -20
 local POOLS = { 1, 4, 6, 8, 11 }       -- columns of the five pools on the top row
 local START_ROW = 12
-local TIME = 40
+local TIME = 32
 local MARGIN = 3 * CELL
 
 local G = { name = "Murloc", desc = "Cross the road and the river to the pools.",
@@ -38,17 +41,73 @@ local KIND_COLOR = {
 	kodo = { 0.55, 0.50, 0.45 }, cart = { 0.75, 0.50, 0.25 }, raptor = { 1.00, 0.55, 0.20 }, wagon = { 0.65, 0.30, 0.30 },
 }
 
-local frame, canvas, laneTex, murloc, homeTex, hud, timeBar, msg, msg2, shade
-local state, level, lives, score, mx, row, best, timeLeft, filled, deadT, hopT, clock
+-- zones: ground colours, and the colour of each kind of thing in it
+local ZONES = {
+	{ name = "Elwynn Forest", grass = { 0.12, 0.35, 0.15 }, water = { 0.08, 0.20, 0.45 }, pool = { 0.10, 0.25, 0.55 },
+		bank = { 0.45, 0.38, 0.22 }, road = { 0.16, 0.16, 0.18 }, dash = { 0.55, 0.55, 0.40 }, speed = 1,
+		kinds = { log = { 0.55, 0.34, 0.18 }, turtle = { 0.25, 0.70, 0.35 }, kodo = { 0.55, 0.50, 0.45 }, cart = { 0.75, 0.50, 0.25 },
+			raptor = { 1.00, 0.55, 0.20 }, wagon = { 0.65, 0.30, 0.30 } } },
+	{ name = "The Barrens", grass = { 0.55, 0.45, 0.25 }, water = { 0.10, 0.36, 0.40 }, pool = { 0.12, 0.45, 0.50 },
+		bank = { 0.62, 0.50, 0.30 }, road = { 0.42, 0.33, 0.20 }, dash = { 0.62, 0.52, 0.34 }, speed = 1.1, stampede = 1.6,
+		kinds = { log = { 0.50, 0.36, 0.20 }, turtle = { 0.35, 0.60, 0.30 }, kodo = { 0.62, 0.58, 0.52 }, cart = { 0.70, 0.40, 0.20 },
+			raptor = { 0.95, 0.45, 0.15 }, wagon = { 0.55, 0.40, 0.25 } } },
+	{ name = "Burning Steppes", grass = { 0.18, 0.09, 0.07 }, water = { 0.60, 0.16, 0.04 }, pool = { 0.10, 0.25, 0.55 },
+		bank = { 0.25, 0.18, 0.16 }, road = { 0.11, 0.09, 0.09 }, dash = { 0.55, 0.25, 0.10 }, speed = 1.15,
+		kinds = { log = { 0.22, 0.20, 0.22 }, turtle = { 0.38, 0.30, 0.28 }, kodo = { 1.00, 0.55, 0.12 }, cart = { 0.40, 0.40, 0.46 },
+			raptor = { 0.95, 0.30, 0.10 }, wagon = { 0.30, 0.28, 0.32 } } },
+	{ name = "Winterspring", grass = { 0.82, 0.88, 0.94 }, water = { 0.30, 0.50, 0.72 }, pool = { 0.20, 0.40, 0.70 },
+		bank = { 0.72, 0.78, 0.86 }, road = { 0.55, 0.60, 0.66 }, dash = { 0.85, 0.88, 0.92 }, speed = 1.2,
+		kinds = { log = { 0.86, 0.94, 1.00 }, turtle = { 0.70, 0.84, 0.96 }, kodo = { 0.94, 0.94, 0.96 }, cart = { 0.55, 0.40, 0.30 },
+			raptor = { 0.62, 0.62, 0.82 }, wagon = { 0.45, 0.35, 0.30 } } },
+}
 
-local function SpeedK() return 1 + (level - 1) * 0.15 end
+local frame, canvas, laneTex, murloc, homeTex, hud, timeBar, msg, msg2, shade, babyTex, carryTex, popup, popupT
+local strips, poolRects, dashes
+local state, level, lives, score, mx, row, best, timeLeft, filled, deadT, hopT, clock, baby, carrying
+
+local function Zone() return ZONES[(level - 1) % #ZONES + 1] end
+
+local function SpeedK() return (1 + (level - 1) * 0.12) * Zone().speed end
+local function LaneSpeed(lane)
+	local z = Zone()
+	return lane.speed * SpeedK() * ((lane.kind == "kodo" and z.stampede) or 1)
+end
+
+local function Popup(text) popup:SetText(text) popupT = 1.6 end
+
+-- paint the scenery and the things in it in the zone's colours
+local function ApplyZone()
+	local z = Zone()
+	for r, t in pairs(strips) do
+		local c = r == 0 and z.grass or (r <= 5 and z.water or ((r == 6 or r == 12) and z.bank or z.road))
+		t:SetColorTexture(c[1], c[2], c[3], 1)
+	end
+	for _, p in ipairs(poolRects) do p:SetColorTexture(z.pool[1], z.pool[2], z.pool[3], 1) end
+	for _, d in ipairs(dashes) do d:SetColorTexture(z.dash[1], z.dash[2], z.dash[3], 1) end
+	for _, lane in ipairs(LANES) do
+		local c = z.kinds[lane.kind]
+		for _, f in ipairs(laneTex[lane.row]) do
+			for _, t in ipairs(f.paint) do t:SetVertexColor(c[1], c[2], c[3], 1) end
+		end
+	end
+end
+
+-- a baby murloc waiting on one of the logs
+local function PlaceBaby()
+	baby = nil
+	if carrying or math.random() > 0.6 then return end
+	local logs = {}
+	for _, lane in ipairs(LANES) do if lane.kind == "log" then logs[#logs + 1] = lane end end
+	local lane = logs[math.random(#logs)]
+	baby = { lane = lane, obj = lane.objs[math.random(#lane.objs)], off = math.random(0, lane.len - 1) }
+end
 
 local function Message()
 	local show = state ~= "play"
 	shade:SetShown(show) msg:SetShown(show) msg2:SetShown(show)
 	if state == "ready" then msg:SetText(L["Murloc"]) msg2:SetText(L["Space to start"])
+	elseif state == "next" then msg:SetText(string.format(L["Level %d"], level) .. ": " .. L[Zone().name]) msg2:SetText(L["Space to start"])
 	elseif state == "pause" then msg:SetText(L["Paused"]) msg2:SetText("")
-	elseif state == "next" then msg:SetText(string.format(L["Level %d"], level)) msg2:SetText(L["Space to start"])
 	elseif state == "dead" then msg:SetText(L["Mrglglgl!"]) msg2:SetText("")
 	elseif state == "over" then msg:SetText(L["Game over"]) msg2:SetText(L["Space to play again"]) end
 end
@@ -73,9 +132,11 @@ end
 
 local function NewGame()
 	level, lives, score = 1, 3, 0
-	filled = {}
+	filled, carrying = {}, false
 	SetupLanes()
 	ResetMurloc()
+	ApplyZone()
+	PlaceBaby()
 	state = "next"
 	Message()
 end
@@ -91,6 +152,7 @@ local function DiveState(lane, o)
 end
 
 local function Die()
+	carrying = false
 	lives = lives - 1
 	state, deadT = "dead", 1.2
 	Message()
@@ -113,7 +175,16 @@ local function Hop(dx, dy)
 			local px = c * CELL + CELL / 2
 			if math.abs(mx - px) < CELL * 0.6 and not filled[i] then
 				filled[i] = true
-				score = score + 50 + math.floor(timeLeft) * 2
+				-- the quicker, the better
+				score = score + 50 + math.floor(timeLeft) * 5
+				if carrying then
+					carrying = false
+					score = score + 200
+					Popup(L["Baby murloc saved! +200"])
+					ns.Sound("PowerUp")
+				else
+					ns.Sound("Pop")
+				end
 				local all = true
 				for j = 1, #POOLS do if not filled[j] then all = false end end
 				if all then
@@ -122,10 +193,13 @@ local function Hop(dx, dy)
 					filled = {}
 					SetupLanes()
 					ResetMurloc()
+					ApplyZone()
+					PlaceBaby()
 					state = "next"
 					Message()
 				else
 					ResetMurloc()
+					if not baby then PlaceBaby() end
 				end
 				return
 			end
@@ -148,6 +222,15 @@ local function Render()
 		end
 	end
 	for i, ht in ipairs(homeTex) do ht:SetShown(filled[i] and true or false) end
+	if baby then
+		babyTex:ClearAllPoints()
+		babyTex:SetPoint("CENTER", canvas, "TOPLEFT", baby.obj.x + baby.off * CELL + CELL / 2, -(baby.lane.row * CELL + CELL / 2))
+		babyTex:Show()
+	else
+		babyTex:Hide()
+	end
+	carryTex:SetShown(carrying and true or false)
+	if popupT and popupT > 0 then popup:Show() else popup:Hide() end
 
 	local hop = hopT > 0 and (1 + hopT * 2) or 1
 	murloc:SetScale(hop)
@@ -164,6 +247,7 @@ local function Strip(r, color, layer)
 	local t = ns.Rect(canvas, color, layer or "BACKGROUND")
 	t:SetPoint("TOPLEFT", 0, -r * CELL)
 	t:SetSize(W, CELL)
+	strips[r] = t
 	return t
 end
 
@@ -183,11 +267,14 @@ function G.Create(area)
 	if canvas.SetClipsChildren then canvas:SetClipsChildren(true) end
 
 	-- scenery: reeds and pools, river, bank, road, start
+	strips, poolRects, dashes = {}, {}, {}
+	level = 1
 	Strip(0, { 0.12, 0.35, 0.15 })
 	for _, c in ipairs(POOLS) do
 		local p = ns.Rect(canvas, { 0.10, 0.25, 0.55 }, "BACKGROUND", 1)
 		p:SetSize(CELL, CELL - 4)
 		p:SetPoint("TOPLEFT", c * CELL, -4)
+		poolRects[#poolRects + 1] = p
 	end
 	for r = 1, 5 do Strip(r, { 0.08, 0.20, 0.45 }) end
 	Strip(6, { 0.45, 0.38, 0.22 })
@@ -198,6 +285,7 @@ function G.Create(area)
 				local d = ns.Rect(canvas, { 0.55, 0.55, 0.40 }, "BACKGROUND", 1)
 				d:SetSize(10, 2)
 				d:SetPoint("TOPLEFT", x * CELL + 8, -((r + 1) * CELL - 1))
+				dashes[#dashes + 1] = d
 			end
 		end
 	end
@@ -213,25 +301,29 @@ function G.Create(area)
 			local f = CreateFrame("Frame", nil, canvas)
 			f:SetSize(wpx, CELL - 8)
 			f:SetFrameLevel(canvas:GetFrameLevel() + 1)
+			f.paint = {}
 			if lane.kind == "turtle" then
 				for k = 1, lane.len do
 					local d = ns.Disc(f, CELL - 6, col, "ARTWORK")
+					f.paint[#f.paint + 1] = d
 					d:SetPoint("LEFT", (k - 1) * CELL, 0)
-					local shell = ns.Disc(f, CELL - 14, { 0.15, 0.45, 0.22 }, "ARTWORK", 1)
+					local shell = ns.Disc(f, CELL - 14, { 0, 0, 0, 0.3 }, "ARTWORK", 1)
 					shell:SetPoint("CENTER", d, "CENTER")
 				end
 			elseif lane.kind == "log" then
-				local body = ns.Rect(f, col, "ARTWORK") body:SetAllPoints()
-				local hi = ns.Rect(f, { 0.70, 0.48, 0.28 }, "ARTWORK", 1)
+				local body = f:CreateTexture(nil, "ARTWORK") body:SetColorTexture(1, 1, 1, 1) body:SetAllPoints()
+				f.paint[#f.paint + 1] = body
+				local hi = ns.Rect(f, { 1, 1, 1, 0.25 }, "ARTWORK", 1)
 				hi:SetPoint("TOPLEFT", 0, -3) hi:SetPoint("TOPRIGHT", 0, -3) hi:SetHeight(2)
-				local e1 = ns.Rect(f, { 0.78, 0.60, 0.38 }, "ARTWORK", 1) e1:SetSize(4, CELL - 8) e1:SetPoint("LEFT")
-				local e2 = ns.Rect(f, { 0.78, 0.60, 0.38 }, "ARTWORK", 1) e2:SetSize(4, CELL - 8) e2:SetPoint("RIGHT")
+				local e1 = ns.Rect(f, { 1, 1, 1, 0.3 }, "ARTWORK", 1) e1:SetSize(4, CELL - 8) e1:SetPoint("LEFT")
+				local e2 = ns.Rect(f, { 1, 1, 1, 0.3 }, "ARTWORK", 1) e2:SetSize(4, CELL - 8) e2:SetPoint("RIGHT")
 			else
-				local body = ns.Rect(f, col, "ARTWORK") body:SetAllPoints()
+				local body = f:CreateTexture(nil, "ARTWORK") body:SetColorTexture(1, 1, 1, 1) body:SetAllPoints()
+				f.paint[#f.paint + 1] = body
 				local w1 = ns.Rect(f, { 0.05, 0.05, 0.08 }, "ARTWORK", 1) w1:SetSize(6, 4) w1:SetPoint("BOTTOMLEFT", 3, -2)
 				local w2 = ns.Rect(f, { 0.05, 0.05, 0.08 }, "ARTWORK", 1) w2:SetSize(6, 4) w2:SetPoint("BOTTOMRIGHT", -3, -2)
 				-- the front: a head (kodo, raptor) or a driver seat (cart, wagon)
-				f.front = ns.Rect(f, { math.min(1, col[1] + 0.25), math.min(1, col[2] + 0.25), math.min(1, col[3] + 0.25) }, "ARTWORK", 2)
+				f.front = ns.Rect(f, { 1, 1, 1, 0.35 }, "ARTWORK", 2)
 				f.front:SetSize(lane.kind == "raptor" and 10 or 8, CELL - 12)
 				if lane.kind == "kodo" then
 					local horn = ns.Rect(f, { 0.95, 0.92, 0.80 }, "ARTWORK", 3)
@@ -251,6 +343,10 @@ function G.Create(area)
 		homeTex[i] = m
 	end
 
+	-- a baby murloc on a log, and the one you carry
+	babyTex = ns.Disc(canvas, 12, { 0.55, 0.95, 0.7 }, "ARTWORK", 4)
+	babyTex:Hide()
+
 	-- the murloc: green body, lighter belly, red fin, big eyes, open mouth
 	murloc = CreateFrame("Frame", nil, canvas)
 	murloc:SetSize(22, 22)
@@ -267,6 +363,11 @@ function G.Create(area)
 	end
 	local mouth = ns.Rect(murloc, { 0.35, 0.05, 0.10 }, "ARTWORK", 2)
 	mouth:SetSize(8, 3) mouth:SetPoint("CENTER", 0, -3)
+	carryTex = ns.Disc(murloc, 10, { 0.55, 0.95, 0.7 }, "ARTWORK", 4)
+	carryTex:SetPoint("CENTER", 8, 8)
+	carryTex:Hide()
+	popup = ns.Text(canvas, 12, ns.C.white)
+	popup:SetPoint("CENTER", canvas, "TOPLEFT", W / 2, -6.5 * CELL)
 
 	hud = ns.Text(frame, 11, ns.C.amber)
 	hud:SetPoint("TOPLEFT", CX, -4)
@@ -290,9 +391,10 @@ end
 
 function G.Start()
 	level, lives, score, clock = 1, 3, 0, 0
-	filled = {}
+	filled, carrying, baby = {}, false, nil
 	SetupLanes()
 	ResetMurloc()
+	ApplyZone()
 	state = "ready"
 	Render()
 	Message()
@@ -303,9 +405,12 @@ function G.Pause()
 end
 
 function G.Stop() state = "ready" end
+function G.Restart() NewGame() end
+function G.IsOver() return state == "ready" or state == "over" end
 
 function G.Update(dt)
 	clock = clock + dt
+	if popupT and popupT > 0 then popupT = popupT - dt end
 	if hopT > 0 then hopT = math.max(0, hopT - dt) end
 	if state == "dead" then
 		deadT = deadT - dt
@@ -316,10 +421,9 @@ function G.Update(dt)
 	end
 	if state == "play" or state == "dead" or state == "ready" then
 		-- traffic and river keep moving
-		local k = SpeedK()
 		for _, lane in ipairs(LANES) do
 			for _, o in ipairs(lane.objs) do
-				o.x = o.x + lane.dir * lane.speed * k * dt
+				o.x = o.x + lane.dir * LaneSpeed(lane) * dt
 				if o.x > W + MARGIN then o.x = o.x - lane.loop end
 				if o.x + lane.len * CELL < -MARGIN then o.x = o.x + lane.loop end
 			end
@@ -339,7 +443,14 @@ function G.Update(dt)
 			if not under and mx >= o.x - 2 and mx <= o.x + lane.len * CELL - 2 then ride = o break end
 		end
 		if not ride then Die() Render() return end
-		mx = mx + lane.dir * lane.speed * SpeedK() * dt
+		-- climb onto the baby's spot to pick it up
+		if baby and baby.lane == lane and ride == baby.obj and not carrying
+			and math.abs(mx - (ride.x + baby.off * CELL + CELL / 2)) < CELL * 0.7 then
+			carrying, baby = true, nil
+			Popup(L["Baby murloc! Take it home"])
+			ns.Sound("Pop")
+		end
+		mx = mx + lane.dir * LaneSpeed(lane) * dt
 		if mx < 4 or mx > W - 4 then Die() Render() return end
 	elseif lane then
 		-- road: don't get run over

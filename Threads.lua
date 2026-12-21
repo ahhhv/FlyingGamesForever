@@ -21,7 +21,7 @@ local COLORS = {
 	{ 1.00, 0.38, 0.80 }, { 0.62, 0.30, 0.16 }, { 0.62, 0.38, 1.00 },
 }
 
-local G = { name = "Threads", desc = "Join the matching dots and fill the whole board.",
+local G = { name = "Ley Lines", desc = "Connect each pair of arcane crystals and charge the whole board.",
 	help = "Drag from a dot to its pair   Z: undo   C: clear   1-5: size" }
 
 local frame, hud, sizeBtns, cellsF, msg, msg2, shade, note, noteBg
@@ -284,7 +284,7 @@ local function Paint()
 			end
 		end
 	end
-	hud:SetText(string.format("%s %d/%d   %s %d%%", L["Threads"], Done(), ncol, L["Filled"], math.floor(Filled() * 100 / (n * n) + 0.5)))
+	hud:SetText(string.format("%s %d/%d   %s %d%%", L["Ley Lines"], Done(), ncol, L["Filled"], math.floor(Filled() * 100 / (n * n) + 0.5)))
 end
 
 local function Message()
@@ -427,7 +427,7 @@ function G.Create(area)
 	cellsF = {}
 	for i = 1, 81 do
 		local b = CreateFrame("Frame", nil, frame)
-		local bg = ns.Rect(b, { 0.10, 0.10, 0.16 }, "BACKGROUND")
+		local bg = ns.Rect(b, { 0.09, 0.06, 0.15 }, "BACKGROUND")
 		bg:SetPoint("TOPLEFT", 1, -1) bg:SetPoint("BOTTOMRIGHT", -1, 1)
 		b.tint = ns.Rect(b, { 0, 0, 0, 0 }, "BORDER")
 		b.tint:SetPoint("TOPLEFT", 1, -1) b.tint:SetPoint("BOTTOMRIGHT", -1, 1)
@@ -441,7 +441,8 @@ function G.Create(area)
 		b.arms.D:SetPoint("TOP", b, "CENTER", 0, 0)
 		b.center = ns.Rect(b, ns.C.white, "ARTWORK", 1)
 		b.center:SetPoint("CENTER")
-		b.dot = ns.Disc(b, 20, ns.C.white, "OVERLAY")
+		b.dot = b:CreateTexture(nil, "OVERLAY")
+		ns.PuzzleSprite(b.dot, "crystal")
 		b.dot:SetPoint("CENTER")
 		b:Hide()
 		cellsF[i] = b

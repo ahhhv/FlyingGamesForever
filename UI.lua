@@ -26,6 +26,22 @@ local WHITE = "Interface\\Buttons\\WHITE8x8"
 local FONT = STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF"
 ns.CIRCLE = "Interface\\AddOns\\FlyingGamesForever\\Media\\Circle"
 
+-- the puzzle sprites (Media/Puzzles/Atlas.tga, 16x16 cells): gems, orbs, stone, mines, crates…
+ns.PUZZLES = "Interface\\AddOns\\FlyingGamesForever\\Media\\Puzzles\\Atlas"
+local PZ = {
+	gem_round = { 0, 0 }, gem_hex = { 16, 0 }, gem_tri = { 32, 0 }, gem_square = { 48, 0 }, gem_diamond = { 64, 0 },
+	gem_drop = { 80, 0 }, gem_star = { 96, 0 }, orb_fire = { 112, 0 }, orb_frost = { 128, 0 }, orb_holy = { 144, 0 },
+	orb_nature = { 160, 0 }, orb_arcane = { 176, 0 }, orb_shadow = { 192, 0 }, stone = { 0, 16 }, wall = { 16, 16 },
+	mine = { 32, 16 }, flag = { 48, 16 }, plate = { 64, 16 }, crystal = { 80, 16 }, floor = { 96, 16 }, bwall = { 112, 16 },
+	crate = { 128, 16 }, crate_done = { 144, 16 }, goal = { 160, 16 },
+}
+-- show one of the puzzle sprites on texture t (which keeps its size and anchors)
+function ns.PuzzleSprite(t, name)
+	local p = PZ[name]
+	if t.pzFile ~= true then t:SetTexture(ns.PUZZLES, nil, nil, "NEAREST") t.pzFile = true end
+	t:SetTexCoord(p[1] / 256, (p[1] + 16) / 256, p[2] / 32, (p[2] + 16) / 32)
+end
+
 -- shared retro palette
 ns.C = {
 	bg      = { 0.03, 0.03, 0.06 },
@@ -247,11 +263,21 @@ local function Build()
 	area:SetPoint("TOP", 0, -38)
 	if area.SetClipsChildren then area:SetClipsChildren(true) end
 	area:EnableMouse(true)
-	area:SetScript("OnMouseDown", function()
-		if current and not ask:IsShown() then current.KeyDown("CLICK") end
+	-- clicks reach the game as "CLICK"; the right button as "RCLICK", or as a
+	-- plain "CLICK" for games that don't use it
+	local rightAsLeft
+	area:SetScript("OnMouseDown", function(_, button)
+		if not current or ask:IsShown() then return end
+		if button == "RightButton" then
+			rightAsLeft = not current.KeyDown("RCLICK")
+			if rightAsLeft then current.KeyDown("CLICK") end
+		else
+			current.KeyDown("CLICK")
+		end
 	end)
-	area:SetScript("OnMouseUp", function()
-		if current and current.KeyUp then current.KeyUp("CLICK") end
+	area:SetScript("OnMouseUp", function(_, button)
+		if not current or not current.KeyUp then return end
+		if button == "RightButton" and not rightAsLeft then current.KeyUp("RCLICK") else current.KeyUp("CLICK") end
 	end)
 
 	-- footer (only while playing)

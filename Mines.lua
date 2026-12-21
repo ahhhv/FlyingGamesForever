@@ -17,7 +17,7 @@ local LEVELS = {
 }
 local TOP = -30
 
-local G = { name = "Mines", desc = "Clear the field without touching a mine.",
+local G = { name = "Minefield", desc = "Clear a gnomish minefield without setting one off.",
 	help = "Click: open   Right-click: flag   Click a number: open around it   1/2/3: level" }
 
 local NUM_COLORS = {
@@ -76,16 +76,20 @@ local function Paint()
 			local isOpen = open[k]
 			local showMine = mine[k] and (isOpen or (state == "lost"))
 			if isOpen or showMine then
+				-- dug earth (red where the mine went off)
 				local red = boomAt == k
-				b.bg:SetColorTexture(red and 0.7 or 0.10, red and 0.15 or 0.10, red and 0.15 or 0.15, 1)
+				b.bg:SetTexture(nil) b.bg.pzFile = nil
+				b.bg:SetColorTexture(red and 0.7 or 0.17, red and 0.15 or 0.14, red and 0.15 or 0.11, 1)
 			else
-				b.bg:SetColorTexture(0.24, 0.26, 0.40, 1)
+				-- covered: a riveted gnomish plate
+				ns.PuzzleSprite(b.bg, "plate")
+				b.bg:SetVertexColor(1, 1, 1, 1)
 			end
-			b.hi:SetShown(not isOpen and not showMine)
+			b.hi:Hide()
 			b.mine:SetShown(showMine and true or false)
 			local wrongFlag = state == "lost" and flag[k] and not mine[k]
 			b.flag:SetShown((flag[k] and not isOpen and not showMine) or false)
-			b.pole:SetShown(b.flag:IsShown())
+			b.pole:Hide()
 			b.cross:SetShown(wrongFlag or false)
 			local n = isOpen and not mine[k] and count[k] or 0
 			if n > 0 then
@@ -111,8 +115,8 @@ local function Layout()
 			b:ClearAllPoints()
 			b:SetPoint("TOPLEFT", frame, "TOPLEFT", x0 + c * cs, y0 - r * cs)
 			b.text:SetFont(STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", math.max(9, math.floor(cs * 0.6)), "OUTLINE, MONOCHROME")
-			b.mine:SetSize(cs * 0.55, cs * 0.55)
-			b.flag:SetSize(math.max(3, cs * 0.35), math.max(3, cs * 0.3))
+			b.mine:SetSize(cs * 0.85, cs * 0.85)
+			b.flag:SetSize(cs * 0.85, cs * 0.85)
 			b.pole:SetSize(math.max(1, cs * 0.08), cs * 0.55)
 			b.cross:SetSize(cs * 0.7, math.max(2, cs * 0.12))
 			b.c, b.r = c, r
@@ -220,12 +224,14 @@ function G.Create(area)
 		b.hi:SetPoint("TOPLEFT") b.hi:SetPoint("TOPRIGHT") b.hi:SetHeight(2)
 		b.text = ns.Text(b, 12, ns.C.white)
 		b.text:SetPoint("CENTER", 1, 0)
-		b.mine = ns.Disc(b, 10, { 0.05, 0.05, 0.08 }, "ARTWORK")
+		b.mine = b:CreateTexture(nil, "ARTWORK")
+		ns.PuzzleSprite(b.mine, "mine")
 		b.mine:SetPoint("CENTER")
 		b.pole = ns.Rect(b, { 0.85, 0.85, 0.9 }, "ARTWORK")
 		b.pole:SetPoint("CENTER", 0, 0)
-		b.flag = ns.Rect(b, { 1, 0.25, 0.3 }, "ARTWORK", 1)
-		b.flag:SetPoint("TOPLEFT", b.pole, "TOPRIGHT", 0, 0)
+		b.flag = b:CreateTexture(nil, "ARTWORK", nil, 1)
+		ns.PuzzleSprite(b.flag, "flag")
+		b.flag:SetPoint("CENTER")
 		b.cross = ns.Rect(b, { 1, 0.3, 0.3 }, "OVERLAY")
 		b.cross:SetPoint("CENTER")
 		b:SetScript("OnClick", function(self, button) Click(self, button) end)

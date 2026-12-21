@@ -116,24 +116,23 @@ local function Render()
 				used = used + 1
 				local t = tiles[used]
 				if not t then
-					t = ns.Rect(board, ns.C.white, "BACKGROUND")
+					t = board:CreateTexture(nil, "BACKGROUND")
 					t.hi = ns.Rect(board, ns.C.white, "BACKGROUND", 1)
-					t.goal = ns.Disc(board, 8, COL.goal, "BORDER")
+					t.goal = board:CreateTexture(nil, "BORDER")
+					ns.PuzzleSprite(t.goal, "goal")
 					tiles[used] = t
 				end
 				t:SetSize(ts, ts)
 				t:SetPoint("TOPLEFT", board, "TOPLEFT", ox + (x - 1) * ts, oy - (y - 1) * ts)
+				-- a Booty Bay warehouse: beams for walls, planks for the floor, gold marks
 				if walls[k] then
-					t:SetColorTexture(COL.wall[1], COL.wall[2], COL.wall[3], 1)
-					t.hi:SetColorTexture(COL.wallHi[1], COL.wallHi[2], COL.wallHi[3], 1)
-					t.hi:SetPoint("TOPLEFT", t, "TOPLEFT")
-					t.hi:SetSize(ts, math.max(2, math.floor(ts / 6)))
-					t.hi:Show()
+					ns.PuzzleSprite(t, "bwall")
+					t.hi:Hide()
 					t.goal:Hide()
 				else
-					t:SetColorTexture(COL.floor[1], COL.floor[2], COL.floor[3], 1)
+					ns.PuzzleSprite(t, "floor")
 					t.hi:Hide()
-					t.goal:SetSize(ts * 0.4, ts * 0.4)
+					t.goal:SetSize(ts * 0.8, ts * 0.8)
 					t.goal:SetPoint("CENTER", t, "CENTER")
 					t.goal:SetShown(goals[k] and true or false)
 				end
@@ -148,7 +147,7 @@ local function Render()
 		n = n + 1
 		local t = crateTex[n]
 		if not t then
-			t = ns.Rect(board, ns.C.white, "ARTWORK")
+			t = board:CreateTexture(nil, "ARTWORK")
 			t.l1 = ns.Rect(board, ns.C.white, "ARTWORK", 1)
 			t.l2 = ns.Rect(board, ns.C.white, "ARTWORK", 1)
 			crateTex[n] = t
@@ -157,11 +156,9 @@ local function Render()
 		local s = ts - 4
 		t:SetSize(s, s)
 		t:SetPoint("TOPLEFT", board, "TOPLEFT", ox + (x - 1) * ts + 2, oy - (y - 1) * ts - 2)
-		if goals[k] then Box(t, COL.done, COL.doneLine) else Box(t, COL.crate, COL.crateLine) end
-		-- planks: a frame line top and bottom
-		t.l1:SetPoint("TOPLEFT", t, "TOPLEFT") t.l1:SetSize(s, 2)
-		t.l2:SetPoint("BOTTOMLEFT", t, "BOTTOMLEFT") t.l2:SetSize(s, 2)
-		t:Show() t.l1:Show() t.l2:Show()
+		-- goblin crates, green once they're on a mark
+		ns.PuzzleSprite(t, goals[k] and "crate_done" or "crate")
+		t:Show() t.l1:Hide() t.l2:Hide()
 	end
 	for i = n + 1, #crateTex do crateTex[i]:Hide() crateTex[i].l1:Hide() crateTex[i].l2:Hide() end
 
@@ -255,7 +252,7 @@ function G.Create(area)
 
 	player = CreateFrame("Frame", nil, board)
 	player:SetFrameLevel(board:GetFrameLevel() + 3)
-	local body = ns.Disc(player, 10, ns.C.cyan, "ARTWORK")
+	local body = ns.Disc(player, 10, { 0.45, 0.8, 0.3 }, "ARTWORK")   -- a goblin dockhand
 	body:SetAllPoints()
 	player.eyes = ns.Rect(player, { 0.05, 0.05, 0.1 }, "ARTWORK", 1)
 	player.eyes:SetPoint("CENTER", 0, 2)

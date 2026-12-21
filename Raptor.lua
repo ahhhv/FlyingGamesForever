@@ -19,7 +19,9 @@ local PX = 3                         -- screen pixels per art pixel
 local GROUND = 280                   -- y of the ground line, from the top
 local RX = 34                        -- raptor's left edge
 
-local SPEED0, SPEED_UP, SPEED_MAX = 280, 5, 600   -- pixels per second
+local SPEED0, SPEED_UP, SPEED_MAX = 250, 3, 450   -- pixels per second
+local FLYERS_FROM = 310                          -- bats start once you're this fast
+local CALM_EVERY = { 6, 8 }                      -- obstacles between calm stretches
 local GRAVITY, JUMP_V, DROP_V = 2600, 760, -900   -- every jump is the same height
 local POINTS_PER_PX = 0.05
 local COIN_POINTS = 10
@@ -28,6 +30,7 @@ local COIN_POINTS = 10
 local SPR = {
 	cactusS = { 0, 48, 6, 10 }, cactusL = { 7, 48, 8, 14 }, rockS = { 16, 48, 9, 4 }, rockL = { 26, 48, 13, 6 },
 	coin = { 40, 48, 7, 7 }, cloud = { 48, 48, 16, 5 }, restart = { 65, 48, 9, 8 },
+	bat1 = { 75, 48, 12, 6 }, bat2 = { 88, 48, 12, 6 },
 }
 local RUNNERS = { "raptor", "kodo", "murloc" }
 local RUNNER_NAMES = { raptor = "Raptor", kodo = "Kodo", murloc = "Murloc" }
@@ -51,6 +54,7 @@ local PEBBLE = { 0.66, 0.47, 0.28 }
 local G = { name = "Raptor", desc = "Jump the cacti and rocks for as long as you can.",
 	help = "Space or Up: jump   Down: duck / drop   1/2/3: runner" }
 
+local calmIn
 local frame, raptor, hud, coinText, coinIcon, over1, overIcon, startText, pool, pickBtns
 local obstacles, coinsL, pebbles, clouds
 local y, vy, ducking, speed, dist, nextGap, score, coins, state, animT, frameNo, flashT, lastHundred, newBest
@@ -95,7 +99,18 @@ local function AddCoin(x, up)
 	coinsL[#coinsL + 1] = { x = x, up = up, w = 7 * PX, h = 7 * PX, tex = t }
 end
 
+local function AddBat()
+	-- a bat: low (jump it), at head height (duck under it) or high (just keep running)
+	local lifts = { 6, 36, 72 }
+	local lift = lifts[math.random(3)]
+	local t = NewTex()
+	SetSprite(t, "bat1")
+	local o = { x = W + 10, w = 12 * PX, h = 6 * PX, lift = lift, bat = true, parts = { { tex = t, dx = 0 } }, inset = 3 }
+	obstacles[#obstacles + 1] = o
+end
+
 local function AddObstacle()
+	if speed >= FLYERS_FROM and math.random() < 0.25 then AddBat() return end
 	local roll = math.random()
 	local kind, n
 	if roll < 0.45 then
@@ -209,11 +224,12 @@ local function Hits(a1, a2, b1, b2) return a1 < b2 and b1 < a2 end
 local function Collides(o)
 	local boxes = ducking and y <= 0 and BOX_DUCK or BOX_RUN
 	local artH = ducking and y <= 0 and 10 or 16
-	local ol, or_, ot = o.x + o.inset, o.x + o.w - o.inset, o.h - o.inset
+	local lift = o.lift or 0
+	local ol, or_, ob, ot = o.x + o.inset, o.x + o.w - o.inset, lift + (o.bat and o.inset or 0), lift + o.h - o.inset
 	for _, b in ipairs(boxes) do
 		local l, r = RX + b[1] * PX, RX + b[3] * PX
 		local top, bottom = y + (artH - b[2]) * PX, y + (artH - b[4]) * PX
-		if Hits(l, r, ol, or_) and Hits(bottom, top, 0, ot) then return true end
+		if Hits(l, r, ol, or_) and Hits(bottom, top, ob, ot) then return true end
 	end
 	return false
 end
@@ -249,7 +265,7 @@ local function Step(dt)
 	-- obstacles and coins move left
 	for i = #obstacles, 1, -1 do
 		local o = obstacles[i]
-		o.x = o.x - dx
+		o.x = o.x - dx - (o.bat and 40 * dt or 0)     -- bats fly towards you
 		if Collides(o) then Crash() return end
 		if o.x + o.w < -10 then
 			for _, p in ipairs(o.parts) do Free(p.tex) end
@@ -273,8 +289,13 @@ local function Step(dt)
 	end
 	local last = obstacles[#obstacles]
 	if not last or last.x + last.w < W - nextGap then
-		-- enough room to land and jump again, more as the speed grows
-		nextGap = speed * (0.62 + math.random() * 0.75) + 30
+		-- enough room to land and jump again, and every few obstacles a calm stretch
+		nextGap = speed * (0.8 + math.random() * 0.8) + 40
+		calmIn = (calmIn or CALM_EVERY[1]) - 1
+		if calmIn <= 0 then
+			calmIn = math.random(CALM_EVERY[1], CALM_EVERY[2])
+			nextGap = nextGap * 2.2
+		end
 		AddObstacle()
 	end
 
@@ -290,8 +311,12 @@ local function Step(dt)
 end
 
 local function Paint()
+	local flap = math.floor(dist / 40) % 2 == 0
 	for _, o in ipairs(obstacles) do
-		for _, p in ipairs(o.parts) do Place(p.tex, o.x + p.dx, 0) end
+		for _, p in ipairs(o.parts) do
+			if o.bat then SetSprite(p.tex, flap and "bat1" or "bat2") end
+			Place(p.tex, o.x + p.dx, o.lift or 0)
+		end
 	end
 	for _, c in ipairs(coinsL) do Place(c.tex, c.x, c.up) end
 	for _, p in ipairs(pebbles) do Place(p.tex, p.x, -p.down) end
@@ -312,6 +337,9 @@ function G.Create(area)
 	sky:SetTexCoord(0, 190 / 256, 0, 140 / 256)
 	sky:SetPoint("TOPLEFT", 0, 0)
 	sky:SetSize(W, GROUND)
+	-- a light haze low over the horizon, so cacti, rocks and bats stand out
+	local haze = ns.Rect(frame, { 0.97, 0.86, 0.66, 0.55 }, "BACKGROUND", 1)
+	haze:SetPoint("TOPLEFT", 0, -(GROUND - 95)) haze:SetSize(W, 95)
 	local sand = ns.Rect(frame, SAND, "BACKGROUND", 1)
 	sand:SetPoint("TOPLEFT", 0, -GROUND) sand:SetSize(W, H - GROUND)
 	local line = ns.Rect(frame, SAND_EDGE, "BORDER")

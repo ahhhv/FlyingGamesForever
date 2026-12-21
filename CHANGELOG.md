@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.12.0
+
+Everything from 0.12.0-beta1 (the new Invaders and Balloons difficulties), plus a lot more WoW in the other games:
+
+- **Snake is now Wyrm**: a black dragon whelp grows as it eats. Endless, and every few apples the zone changes (Elwynn Forest, Duskwood, the Barrens, Winterspring, the Burning Steppes) with its own obstacles and, from Duskwood on, a pair of portals. Special treats for a few seconds: golden apple, ghost pepper (speed burst), shrinking potion. On Normal and Hard a red whelp turns up and competes for the food. Three difficulties: on Easy you go through the edges and come out the other side. Best score saved for each.
+- **Bricks** goes through five dungeons, two levels each and then the boss: Edwin VanCleef (Deadmines), Archmage Arugal (Shadowfang Keep), Herod (Scarlet Monastery), Emperor Thaurissan (Blackrock Depths) and Ragnaros (Molten Core). Bosses move, have a health bar and throw bolts that stun your paddle. New bricks: iron, powder kegs that explode and cursed bricks that grow back. Capsules are spells: Fireball, Frost Nova, Blessing of Protection, Arcane Missiles, Arcane Explosion, Divine Shield and Reincarnation.
+- **Murloc**: each level is a different zone (Elwynn, the Barrens with kodo stampedes, the Burning Steppes with a lava river, Winterspring with ice). Baby murlocs ride the logs: take one home for 200 points. Less time, but a bigger bonus for getting home quickly.
+- **Asteroids** can be played with the mouse: the rocket turns towards it, click shoots, right-click thrusts. The keys still work.
+- **Raptor**: slower to speed up and a lower top speed, calm stretches between busy ones, a haze behind the obstacles so they stand out, and bats (jump the low ones, duck under the ones at head height, run under the high ones).
+- **Puzzles with a WoW look**: Gems are real gems, Bubbles are elemental orbs, Blocks are carved stone, 2048 tiles are items from copper coins up to legendary weapons, **Minefield** (was Mines) has gnomish mines and goblin flags, **Ley Lines** (was Threads) joins arcane crystals, and Crates is a Booty Bay warehouse with goblin crates.
+
 ## 0.12.0-beta1
 
 - **Invaders** is back, rebuilt (beta): the Scourge attacks Stormwind and you hold the wall with a cannon.
