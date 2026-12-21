@@ -91,13 +91,17 @@ if locale == "esES" or locale == "esMX" then
 
 	L["Balloons"] = "Globos"
 	L["Pop the bouncing balloons with your harpoon."] = "Revienta los globos que rebotan con tu arpón."
-	L["Left/Right: move   Space/Up: shoot   P: pause"] = "Izq./Der.: mover   Espacio/Arriba: disparar   P: pausa"
+	L["Left/Right: move   Space/Up: shoot   P: pause   1/2/3: difficulty (title)"] = "Izq./Der.: mover   Espacio/Arriba: disparar   P: pausa   1/2/3: dificultad (inicio)"
 	L["Space: level 1   C: continue at level %d"] = "Espacio: nivel 1   C: seguir en el nivel %d"
 	L["Level clear!"] = "¡Nivel superado!"
 	L["You popped them all!"] = "¡Los has reventado todos!"
 	L["Time's up!"] = "¡Se acabó el tiempo!"
 	L["Popped!"] = "¡Te han dado!"
 	L["Space: try this level again"] = "Espacio: reintentar el nivel"
+	L["Space: try this level again (%d left)"] = "Espacio: reintentar el nivel (quedan %d)"
+	L["Space: back to the start"] = "Espacio: volver al inicio"
+	L["Difficulty: %s   (1/2/3)"] = "Dificultad: %s   (1/2/3)"
+	L["Extra life!"] = "¡Vida extra!"
 	L["Time"] = "Tiempo"
 	L["Harpoon"] = "Arpón"
 	L["Double harpoon"] = "Arpón doble"
@@ -218,6 +222,23 @@ if locale == "esES" or locale == "esMX" then
 	L["Threefold repetition: draw"] = "Triple repetición: tablas"
 	L["Not enough material: draw"] = "Material insuficiente: tablas"
 
+
+
+	-- Invaders
+	L["Invaders"] = "Invasores"
+	L["Hold Stormwind's wall against the Scourge."] = "Defiende la muralla de Ventormenta de la Plaga."
+	L["Left/Right: move   Space: shoot   P: pause   1/2/3: difficulty (title)"] = "Izq./Der.: mover   Espacio: disparar   P: pausa   1/2/3: dificultad (inicio)"
+	L["Best: %d   Space to start"] = "Récord: %d   Espacio para empezar"
+	L["Wave %d"] = "Oleada %d"
+	L["The Lich!"] = "¡El Exánime!"
+	L["A frost wyrm!"] = "¡Un wyrm de escarcha!"
+	L["The Lich falls!"] = "¡Cae el Exánime!"
+	L["The wyrm falls!"] = "¡Cae el wyrm!"
+	L["Spread shot"] = "Disparo triple"
+	L["Laser"] = "Láser"
+	L["Slow time"] = "Tiempo lento"
+	L["Holy bomb!"] = "¡Bomba sagrada!"
+	L["Perfect!"] = "¡Perfecto!"
 
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"

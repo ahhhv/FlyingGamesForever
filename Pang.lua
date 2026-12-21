@@ -5,8 +5,10 @@
 -- Balloons: shoot the bouncing balloons with a harpoon; they split into smaller
 -- ones until they vanish. 15 levels across Azeroth, with platforms and power-ups
 -- (double harpoon, sticky harpoon, gun, shield, clock, dynamite).
--- The hero is a dwarf (Media/Pang/Dwarf.tga). The furthest level
--- reached is saved in FlyingGamesForeverDB.pang.
+-- The hero is a dwarf (Media/Pang/Dwarf.tga). Three difficulties: on Easy you
+-- have 5 lives and carry on where you were when you're hit; on Normal and Hard
+-- the level starts again. The furthest level reached on each difficulty is
+-- saved in FlyingGamesForeverDB.pang.
 --------------------------------------------------------------------------------
 
 local _, ns = ...
@@ -25,6 +27,14 @@ local ROPE_SPEED = 340
 local DROP_CHANCE = 0.14
 local MEDIA = "Interface\\AddOns\\FlyingGamesForever\\Media\\Pang\\"
 
+-- difficulties: lives, carry on after a hit (instead of restarting the level),
+-- balloon speed, extra seconds / time factor, points per extra life, continues
+local DIFFS = {
+	{ name = "Easy", lives = 5, carry = true, speed = 0.85, addTime = 30, timeMul = 1, extra = 20000, continues = math.huge },
+	{ name = "Normal", lives = 3, carry = false, speed = 1, addTime = 0, timeMul = 1, extra = 50000, continues = 3 },
+	{ name = "Hard", lives = 2, carry = false, speed = 1.2, addTime = 0, timeMul = 0.8, extra = nil, continues = 0 },
+}
+
 -- the dwarf's frames in Dwarf.tga: left, right, top, bottom, size
 local DWARF = {
 	dwarf_idle0 = { 0.000000, 0.250000, 0.000000, 0.500000, 64 },
@@ -38,7 +48,7 @@ local DWARF = {
 }
 
 local G = { name = "Balloons", desc = "Pop the bouncing balloons with your harpoon.",
-	help = "Left/Right: move   Space/Up: shoot   P: pause" }
+	help = "Left/Right: move   Space/Up: shoot   P: pause   1/2/3: difficulty (title)" }
 
 local COLORS = { { 1, 0.3, 0.3 }, { 0.3, 0.55, 1 }, { 0.3, 0.85, 0.35 }, { 1, 0.8, 0.2 }, { 0.8, 0.4, 1 } }
 
@@ -76,11 +86,21 @@ local frame, canvas, bgTex, floorTex, hud, msg, msg2, shade, popup, popupT
 local pools = {}
 local state, levelNo, lives, score, timeLeft, balloons, ropes, bullets, items, platforms, effects
 local px, face, moving, anim, shootT, weapon, shield, freezeT, deadT, inv, keyL, keyR, clock, fireHeld
+local diff, continuesLeft, nextExtra
 
 local function Save()
-	FlyingGamesForeverDB.pang = FlyingGamesForeverDB.pang or { reached = 1 }
-	return FlyingGamesForeverDB.pang
+	local db = FlyingGamesForeverDB.pang or { reached = 1 }
+	FlyingGamesForeverDB.pang = db
+	-- progress per difficulty (older versions kept one number: it becomes Normal's)
+	db.reachedBy = db.reachedBy or { 1, db.reached or 1, 1 }
+	db.diff = db.diff or 2
+	return db
 end
+
+local function Reached() return Save().reachedBy[Save().diff] or 1 end
+local function Diff() return DIFFS[Save().diff] end
+-- balloons move faster on harder difficulties: same bounce heights, quicker
+local function Grav() return GRAV * Diff().speed ^ 2 end
 
 local function Level() return LEVELS[levelNo] end
 
@@ -145,8 +165,9 @@ local function Message()
 	shade:SetShown(show) msg:SetShown(show) msg2:SetShown(show)
 	if state == "title" then
 		msg:SetText(L["Balloons"])
-		local r = Save().reached
-		msg2:SetText(r > 1 and string.format(L["Space: level 1   C: continue at level %d"], r) or L["Space to start"])
+		local r = Reached()
+		local d = string.format(L["Difficulty: %s   (1/2/3)"], L[Diff().name])
+		msg2:SetText(d .. "\n" .. (r > 1 and string.format(L["Space: level 1   C: continue at level %d"], r) or L["Space to start"]))
 	elseif state == "intro" then msg:SetText(string.format(L["Level %d"], levelNo)) msg2:SetText(L["Space to start"])
 	elseif state == "pause" then msg:SetText(L["Paused"]) msg2:SetText("")
 	elseif state == "clear" then
@@ -154,31 +175,42 @@ local function Message()
 		msg2:SetText(levelNo < #LEVELS and L["Space: next level"] or "")
 	elseif state == "won" then msg:SetText(L["You popped them all!"]) msg2:SetText(L["Space to play again"])
 	elseif state == "dead" then msg:SetText(timeLeft <= 0 and L["Time's up!"] or L["Popped!"]) msg2:SetText("")
-	elseif state == "over" then msg:SetText(L["Game over"]) msg2:SetText(L["Space: try this level again"]) end
+	elseif state == "over" then
+		msg:SetText(L["Game over"])
+		if continuesLeft > 0 then
+			msg2:SetText(continuesLeft == math.huge and L["Space: try this level again"]
+				or string.format(L["Space: try this level again (%d left)"], continuesLeft))
+		else
+			msg2:SetText(L["Space: back to the start"])
+		end
+	end
 end
 
 local function NewBalloon(size, x, y, dir, vy)
-	balloons[#balloons + 1] = { size = size, x = x, y = y, vx = dir * (BALLOON_VX + (levelNo - 1) * 1.5), vy = vy or 0 }
+	local spd = Diff().speed
+	balloons[#balloons + 1] = { size = size, x = x, y = y, vx = dir * (BALLOON_VX + (levelNo - 1) * 1.5) * spd, vy = (vy or 0) * spd }
 end
 
 local function LoadLevel(n)
 	levelNo = n
 	local lv = Level()
 	local s = Save()
-	if n > s.reached then s.reached = n end
+	if n > (s.reachedBy[s.diff] or 1) then s.reachedBy[s.diff] = n end
 	balloons, ropes, bullets, items, effects = {}, {}, {}, {}, {}
 	platforms = lv.platforms or {}
 	for _, b in ipairs(lv.balloons) do NewBalloon(b[1], b[2], 60 + (b[1] - 1) * 15, b[3], 0) end
 	px, face, anim, shootT, weapon, shield, freezeT, inv = W / 2, 1, 0, 0, "harpoon", false, 0, 0
 	keyL, keyR, fireHeld = false, false, false
-	timeLeft = lv.time
+	timeLeft = math.floor(lv.time * Diff().timeMul) + Diff().addTime
 	bgTex:SetTexture(MEDIA .. "Stage" .. lv.bg)
 	state = "intro"
 	Message()
 end
 
 local function NewGame(n)
-	lives, score = 3, 0
+	local d = Diff()
+	lives, score = d.lives, 0
+	continuesLeft, nextExtra = d.continues, d.extra
 	LoadLevel(n or 1)
 end
 
@@ -256,7 +288,7 @@ local function PlatformBounce(b, oldX, oldY)
 		local cy = math.max(y0, math.min(b.y, y1))
 		if (b.x - cx) ^ 2 + (b.y - cy) ^ 2 < r * r then
 			if oldY + r <= y0 + 1 then
-				b.y, b.vy = y0 - r, -math.sqrt(2 * GRAV * BOUNCE[b.size] * 0.8)
+				b.y, b.vy = y0 - r, -math.sqrt(2 * Grav() * BOUNCE[b.size] * 0.8)
 			elseif oldY - r >= y1 - 1 then
 				b.y, b.vy = y1 + r, math.abs(b.vy)
 			else
@@ -319,9 +351,9 @@ local function UpdatePlay(dt)
 		if not frozen then
 			local r = RADIUS[b.size]
 			local ox, oy = b.x, b.y
-			b.vy = b.vy + GRAV * dt
+			b.vy = b.vy + Grav() * dt
 			b.x, b.y = b.x + b.vx * dt, b.y + b.vy * dt
-			if b.y + r >= FLOOR then b.y, b.vy = FLOOR - r, -math.sqrt(2 * GRAV * BOUNCE[b.size]) end
+			if b.y + r >= FLOOR then b.y, b.vy = FLOOR - r, -math.sqrt(2 * Grav() * BOUNCE[b.size]) end
 			if b.y - r < 0 then b.y, b.vy = r, math.abs(b.vy) end
 			if b.x - r < 0 then b.x, b.vx = r, math.abs(b.vx) end
 			if b.x + r > W then b.x, b.vx = W - r, -math.abs(b.vx) end
@@ -498,7 +530,7 @@ function G.Create(area)
 	over:SetFrameLevel(canvas:GetFrameLevel() + 10)
 	shade = ns.Rect(over, { 0, 0, 0, 0.7 }, "BACKGROUND")
 	shade:SetPoint("TOPLEFT", CX, CY - 110)
-	shade:SetSize(W, 64)
+	shade:SetSize(W, 76)
 	msg = ns.Text(over, 16, ns.C.pink)
 	msg:SetPoint("TOP", shade, "TOP", 0, -12)
 	msg2 = ns.Text(over, 10, ns.C.white)
@@ -507,7 +539,8 @@ function G.Create(area)
 end
 
 function G.Start()
-	clock, lives, score = 0, 3, 0
+	clock, lives, score = 0, Diff().lives, 0
+	continuesLeft, nextExtra = Diff().continues, Diff().extra
 	LoadLevel(1)
 	state = "title"
 	Message()
@@ -528,10 +561,23 @@ function G.Update(dt)
 	clock = clock + dt
 	if state == "play" then
 		UpdatePlay(dt)
+		if nextExtra and score >= nextExtra then
+			lives = lives + 1
+			nextExtra = nextExtra + Diff().extra
+			ShowPopup(L["Extra life!"])
+			ns.Sound("PowerUp")
+		end
 	elseif state == "dead" then
 		deadT = deadT - dt
 		if deadT <= 0 then
 			if lives <= 0 then state = "over" Message()
+			elseif Diff().carry then
+				-- Easy: carry on where you were, a moment untouchable
+				state, inv = "play", 2
+				ropes, bullets = {}, {}
+				keyL, keyR, fireHeld = false, false, false
+				if timeLeft <= 0 then timeLeft = math.floor(Level().time * Diff().timeMul) + Diff().addTime end
+				Message()
 			else LoadLevel(levelNo) end
 		end
 	end
@@ -549,12 +595,26 @@ function G.KeyDown(key)
 		elseif state == "pause" then state = "play" Message() end
 		return true
 	end
-	if key == "C" and state == "title" then NewGame(Save().reached) return true end
+	if key == "C" and state == "title" then NewGame(Reached()) return true end
+	local n = tonumber(key)
+	if n and DIFFS[n] and state == "title" then
+		Save().diff = n
+		Message()
+		return true
+	end
 	if key == "SPACE" or key == "UP" or key == "ENTER" then
 		if state == "title" or state == "won" then NewGame(1)
 		elseif state == "intro" or state == "pause" then state = "play" Message()
 		elseif state == "clear" then LoadLevel(levelNo + 1)
-		elseif state == "over" then lives = 3 LoadLevel(levelNo)
+		elseif state == "over" then
+			if continuesLeft > 0 then
+				continuesLeft = continuesLeft - 1
+				lives = Diff().lives
+				LoadLevel(levelNo)
+			else
+				state = "title"
+				Message()
+			end
 		elseif state == "play" then fireHeld = true Shoot() end
 		return true
 	end

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.12.0-beta1
+
+- **Invaders** is back, rebuilt (beta): the Scourge attacks Stormwind and you hold the wall with a cannon.
+  - Waves fly in and take formation, then dive at you in curves, shooting as they come.
+  - Five kinds of undead: ghouls, gargoyles (dive a lot), skeleton archers (aim at you), abominations (three hits) and necromancers (raise fallen ghouls: kill them first).
+  - A boss every fifth wave, a frost wyrm and the Lich in turn, with a health bar.
+  - Power-ups: spread shot, piercing laser, shield, holy bomb (clears the screen) and slow time.
+  - Hits in a row build a score multiplier up to x5 (a miss breaks it); a wave cleared without being hit is Perfect.
+  - Easy, Normal and Hard (1/2/3 on the title screen); the best score is saved for each.
+- **Balloons** now has three difficulties (1/2/3 on the title screen), each with its own saved progress:
+  - Easy: 5 lives, and when you're hit you carry on where you were. Slower balloons, 30 more seconds, extra life every 20,000 points, unlimited continues.
+  - Normal: 3 lives, the level starts again, extra life every 50,000 points, 3 continues.
+  - Hard: 2 lives, faster balloons, less time, no continues.
+
 ## 0.11.0
 
 - New game, **Chess** against the computer, in three levels: full rules (castling, en passant, check, mate, stalemate, fifty moves, threefold repetition, not enough material); pawns always promote to a queen. Play white or black; the board turns round when you're black. A game in progress is saved and picked up next time.
