@@ -289,6 +289,15 @@ if locale == "esES" or locale == "esMX" then
 	L["Divine Shield"] = "Escudo divino"
 	L["Reincarnation"] = "Reencarnación"
 
+
+	-- Checkers
+	L["Checkers"] = "Damas"
+	L["Checkers (Spanish rules) against the computer, in three levels."] = "Damas (reglas españolas) contra el ordenador, en tres niveles."
+	L["Click a piece, then where it goes   Z: undo   1/2/3: level"] = "Clic en una ficha y luego en su destino   Z: deshacer   1/2/3: nivel"
+	L["You must capture!"] = "¡Tienes que comer!"
+	L["No moves left: you lose"] = "Sin jugadas: has perdido"
+	L["50 moves without progress: draw"] = "50 jugadas sin avanzar: tablas"
+
 	-- options
 	L["Offer games when I take off"] = "Ofrecer juegos al despegar"
 	L["When a flight path starts, a window asks whether you want to play."] = "Al empezar un vuelo, una ventana te pregunta si quieres jugar."

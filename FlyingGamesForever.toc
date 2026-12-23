@@ -2,9 +2,9 @@
 ## Title: Flying Games Forever
 ## Title-esES: Flying Games Forever: juegos retro en vuelo
 ## Title-esMX: Flying Games Forever: juegos retro en vuelo
-## Notes: Twenty retro mini-games for flight paths, or any time from the minimap button: falling stone blocks, a flappy gryphon, a growing dragon whelp, dungeon brick breaker, gem swap, elemental orbs, 2048 with loot, a murloc crossing, crate pushing, balloon popping, solitaire, mahjong, pairs, minefield, ley lines, four in a row, a runner, asteroids, chess and invaders.
-## Notes-esES: Veinte minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques de piedra, un grifo aleteador, un dragoncito que crece, rompeladrillos por mazmorras, gemas, orbes elementales, 2048 con botín, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, campo minado, líneas ley, cuatro en raya, un corredor, asteroides, ajedrez e invasores.
-## Notes-esMX: Veinte minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques de piedra, un grifo aleteador, un dragoncito que crece, rompeladrillos por mazmorras, gemas, orbes elementales, 2048 con botín, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, campo minado, líneas ley, cuatro en raya, un corredor, asteroides, ajedrez e invasores.
+## Notes: Twenty-one retro mini-games for flight paths, or any time from the minimap button: falling stone blocks, a flappy gryphon, a growing dragon whelp, dungeon brick breaker, gem swap, elemental orbs, 2048 with loot, a murloc crossing, crate pushing, balloon popping, solitaire, mahjong, pairs, minefield, ley lines, four in a row, a runner, asteroids, chess, checkers and invaders.
+## Notes-esES: Veintiún minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques de piedra, un grifo aleteador, un dragoncito que crece, rompeladrillos por mazmorras, gemas, orbes elementales, 2048 con botín, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, campo minado, líneas ley, cuatro en raya, un corredor, asteroides, ajedrez, damas e invasores.
+## Notes-esMX: Veintiún minijuegos retro para los vuelos, o en cualquier momento desde el botón del minimapa: bloques de piedra, un grifo aleteador, un dragoncito que crece, rompeladrillos por mazmorras, gemas, orbes elementales, 2048 con botín, un múrloc que cruza, cajas, globos, solitario, mahjong, parejas, campo minado, líneas ley, cuatro en raya, un corredor, asteroides, ajedrez, damas e invasores.
 ## Author: jamiforever
 ## Version: @project-version@
 ## SavedVariables: FlyingGamesForeverDB
@@ -38,6 +38,7 @@ Four.lua
 Raptor.lua
 Asteroids.lua
 Chess.lua
+Checkers.lua
 Invaders.lua
 Minimap.lua
 Options.lua

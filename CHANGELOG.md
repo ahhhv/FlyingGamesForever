@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.0
+
+- New game, **Checkers** against the computer, with Spanish rules:
+  - Men move and capture diagonally forwards; kings fly (move and capture any distance along a diagonal).
+  - Capturing is compulsory and you must take the most pieces you can (then the most kings, then capture with a king); taken pieces can't be jumped twice.
+  - Three levels, play white or black (the board turns round), undo (Z or the button), and a game in progress is saved.
+  - You lose with no pieces or no move; a draw after the same position three times or 50 king moves with no capture.
+
 ## 0.12.0
 
 Everything from 0.12.0-beta1 (the new Invaders and Balloons difficulties), plus a lot more WoW in the other games:

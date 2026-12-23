@@ -6,7 +6,7 @@ Flight paths are long. Now they're fun.
 
 When you take a flight path in WoW: Forever, a small arcade window asks if you fancy a game. Pick one and play until you land: the window closes on its own when the flight ends. You can also play at any time from the minimap button.
 
-## Twenty retro games
+## Twenty-one retro games
 
 - **Blocks**: fit the falling carved stone blocks and clear lines. Next-piece preview, ghost piece and levels.
 - **Flap**: keep the gryphon flying between the towers, which narrow, speed up and start moving as you go.
@@ -27,6 +27,7 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **Raptor**: an endless runner like the browser's offline dinosaur, through the Barrens at sunset, as a raptor, a kodo or a murloc: jump cacti and rocks, duck under bats, pick up coins, beat your best score.
 - **Asteroids**: a gnomish rocket among void rocks in glowing vector lines, with a goblin saucer and power-ups.
 - **Chess** against the computer, in three levels; a game in progress is saved.
+- **Checkers** (Spanish rules: flying kings, compulsory maximum capture) against the computer, in three levels, with undo; a game in progress is saved.
 - **Invaders**: the Scourge against Stormwind's wall, with diving undead, bosses, power-ups and three difficulties.
 
 ## Features
@@ -65,6 +66,7 @@ In every game: R restarts (after asking), Esc goes back to the menu.
 | Raptor | Space or Up jump, Down duck / drop faster; 1/2/3 or Left/Right on the start screen: runner |
 | Asteroids | Mouse aims, click shoots, right-click or Up thrusts (or Left/Right turn and Space shoots) |
 | Chess | Click a piece, then its square; 1/2/3 level |
+| Checkers | Click a piece, then its square; Z undo; 1/2/3 level |
 | Invaders | Left/Right move, Space shoot, P pause; 1/2/3 on the title screen: difficulty |
 
 ## Download
