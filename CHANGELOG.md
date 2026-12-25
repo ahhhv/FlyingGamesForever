@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0
+
+Four new games:
+
+- **Columns**: columns of three gems fall into the well; turn the order of the gems and line up three or more of a colour across, down or diagonally. Clears can chain for more points, it gets faster every 35 gems, and from level 2 a magic gem now and then clears every gem of the colour it lands on. Best score saved.
+- **Battleship** against the computer on a 10x10 sea, in three levels. Place your fleet by hand or at random. Each ship has a special shot you can use once while it's afloat: the Battleship's broadside (a cross), the Galleon's flare (shows a 3x3 area), the Gnomish submarine's torpedo (runs along a row until it hits) and the Frigate's double shot. The computer uses them too.
+- **Towers**, a tower defence against the Scourge: three maps (Elwynn Forest, Duskwood, the Eastern Plaguelands) of ten waves, each ending with a boss (a flesh colossus, the Lich, a frost wyrm). Four towers with two upgrades each: Rifleman (quick, hits flyers), Frost mage (slows), Dwarven mortar (splash, ground only) and Holy shrine (pulses around it). Six kinds of undead: ghouls, plague rats, armoured skeletons, abominations, gargoyles that fly over everything and necromancers that heal. Sell towers, call waves early for gold, double speed. Easy, Normal and Hard, and the maps you reach are remembered.
+- **Tavern**, a tavern card duel: Alliance against the Horde, best of three rounds with the classic rules. Melee, ranged and siege rows; weather (Blizzard, Thick fog, Torrential rain) and Clear skies; heroes immune to everything; spies, medics, muster, tight bond, morale, War horn, Fel fire and Training dummies. Each side has a leader (Varian Wrynn, Orgrim Doomhammer) and a perk: the Alliance draws a card when it wins a round, the Horde keeps a card on the table between rounds. Swap up to two cards at the start. Every win with a side unlocks an extra card for it (up to six, heroes included).
+
 ## 0.13.0
 
 - New game, **Checkers** against the computer, with Spanish rules:

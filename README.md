@@ -6,7 +6,7 @@ Flight paths are long. Now they're fun.
 
 When you take a flight path in WoW: Forever, a small arcade window asks if you fancy a game. Pick one and play until you land: the window closes on its own when the flight ends. You can also play at any time from the minimap button.
 
-## Twenty-one retro games
+## Twenty-five retro games
 
 - **Blocks**: fit the falling carved stone blocks and clear lines. Next-piece preview, ghost piece and levels.
 - **Flap**: keep the gryphon flying between the towers, which narrow, speed up and start moving as you go.
@@ -29,6 +29,10 @@ When you take a flight path in WoW: Forever, a small arcade window asks if you f
 - **Chess** against the computer, in three levels; a game in progress is saved.
 - **Checkers** (Spanish rules: flying kings, compulsory maximum capture) against the computer, in three levels, with undo; a game in progress is saved.
 - **Invaders**: the Scourge against Stormwind's wall, with diving undead, bosses, power-ups and three difficulties.
+- **Columns**: falling columns of three gems; line up three or more of a colour in any direction. Chains, levels, and a magic gem that clears a whole colour.
+- **Battleship**: sink the enemy fleet on a 10x10 sea before it sinks yours, with a special shot for each ship (broadside, flare, gnomish torpedo, double shot) and three levels.
+- **Towers**: hold the road against the Scourge in Elwynn Forest, Duskwood and the Eastern Plaguelands: four towers with two upgrades each, six kinds of undead, a boss at the end of each map and three difficulties.
+- **Tavern**: a tavern card duel, Alliance against the Horde, best of three rounds, with melee, ranged and siege rows, weather, heroes, spies, medics, muster, tight bond, morale, War horn, Fel fire and leaders. Winning unlocks extra cards for your side.
 
 ## Features
 
@@ -68,6 +72,10 @@ In every game: R restarts (after asking), Esc goes back to the menu.
 | Chess | Click a piece, then its square; 1/2/3 level |
 | Checkers | Click a piece, then its square; Z undo; 1/2/3 level |
 | Invaders | Left/Right move, Space shoot, P pause; 1/2/3 on the title screen: difficulty |
+| Columns | Left/Right move, Up/Space cycle the gems, Down drop faster, P pause |
+| Battleship | Click the enemy sea to fire; specials with their buttons or 1-4. Placing: click a ship, then a square; right-click turns it |
+| Towers | 1-4 or the buttons choose a tower, click to build; click a tower, then U upgrade or S sell; Space next wave, F speed |
+| Tavern | Click a card, then where to play it; right-click cancels; Space passes, L uses your leader |
 
 ## Download
 
